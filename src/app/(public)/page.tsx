@@ -370,48 +370,81 @@ export default function HomePage() {
       revertLine1 = () => line1Split.revert();
       revertLine2 = () => line2Split.revert();
 
-      createTimeline({
+      const timeline = createTimeline({
         defaults: { ease: "outExpo" },
       })
-        .add(line1Split.chars, {
-          y: ["115%", "0%"],
-          opacity: [0, 1],
-          duration: 720,
-          delay: stagger(22, { from: "first" }),
+        .add(".hero-eyebrow-rule", {
+          scaleX: [0, 1],
+          duration: 380,
         })
+        .add(
+          ".hero-eyebrow-text",
+          {
+            opacity: [0, 1],
+            x: [-8, 0],
+            duration: 380,
+            ease: "outCubic",
+          },
+          "-=260"
+        )
+        .add(
+          line1Split.chars,
+          {
+            y: ["110%", "0%"],
+            opacity: [0, 1],
+            duration: 520,
+            delay: stagger(14, { from: "first" }),
+          },
+          "-=240"
+        )
         .add(
           line2Split.words,
           {
-            y: ["110%", "0%"],
-            rotate: [4, 0],
+            y: ["105%", "0%"],
+            rotate: [3, 0],
             opacity: [0, 1],
-            duration: 760,
-            ease: spring({ bounce: 0.34, duration: 760 }),
-            delay: stagger(95),
+            duration: 560,
+            ease: spring({ bounce: 0.32, duration: 560 }),
+            delay: stagger(75),
           },
-          "-=420"
-        )
+          "-=340"
+        );
+
+      const heroSwooshPaths = svg.createDrawable(".hero-title-swoosh");
+      if (heroSwooshPaths.length > 0) {
+        timeline.add(
+          heroSwooshPaths,
+          {
+            draw: ["0 0", "0 1"],
+            duration: 480,
+            ease: "outQuart",
+          },
+          "-=320"
+        );
+      }
+
+      timeline
         .add(
           ".hero-subtitle",
           {
             opacity: [0, 1],
-            y: [16, 0],
-            duration: 560,
+            y: [12, 0],
+            duration: 420,
             ease: "outCubic",
           },
-          "-=440"
+          "-=340"
         )
         .add(
           ".hero-cta-item",
           {
             opacity: [0, 1],
-            y: [14, 0],
+            y: [12, 0],
             scale: [0.95, 1],
-            duration: 540,
-            ease: spring({ bounce: 0.32, duration: 580 }),
-            delay: stagger(85),
+            duration: 440,
+            ease: spring({ bounce: 0.3, duration: 460 }),
+            delay: stagger(70),
           },
-          "-=380"
+          "-=300"
         );
 
       animate(".trust-icon", {
@@ -572,21 +605,53 @@ export default function HomePage() {
           <Header variant="floating" />
         </motion.div>
 
-        {/* HERO EDITORIAL LOCKUP (2-LINE TITLE WITH ANIME.JS SPLITTEXT CHOREOGRAPHY) */}
-        <div className="relative z-20 w-full editorial-container mx-auto pt-12 pb-8 flex items-center">
-          <div className="max-w-[840px] pl-2 sm:pl-6 lg:pl-10 flex flex-col items-start text-left">
+        {/* HERO EDITORIAL MAGAZINE LOCKUP */}
+        <div className="relative z-20 w-full editorial-container mx-auto pt-6 pb-4 flex items-center">
+          <div className="max-w-[780px] pl-3 sm:pl-8 lg:pl-14 flex flex-col items-start text-left">
+            <div className="flex items-center gap-3 mb-3 sm:mb-4">
+              <span
+                className="hero-eyebrow-rule block w-10 h-[2px] bg-[#FF5A36] origin-left rounded-full"
+                aria-hidden="true"
+              />
+              <span className="hero-eyebrow-text font-label text-[11px] sm:text-[12px] tracking-[0.26em] uppercase text-[#BFE3EA] font-semibold">
+                Thailand Collection • Curated Escapes
+              </span>
+            </div>
+
             <h1 className="text-white select-none">
-              <span className="hero-title-line1 block font-display font-bold text-[42px] sm:text-[58px] lg:text-[70px] xl:text-[76px] leading-[1.06] tracking-[-0.02em] drop-shadow-sm lg:whitespace-nowrap">
+              <span className="hero-title-line1 block font-display font-bold text-[#FAFDFE] text-[44px] sm:text-[62px] lg:text-[74px] xl:text-[82px] leading-[1.02] tracking-[-0.025em] drop-shadow-[0_4px_18px_rgba(1,46,66,0.35)] lg:whitespace-nowrap">
                 Thailand, A World Of
               </span>
-              <span className="hero-title-script block font-script font-bold text-[#FF5A36] text-[64px] sm:text-[84px] lg:text-[98px] xl:text-[104px] leading-[1.1] pb-2 -mt-2 drop-shadow-sm origin-left">
-                Your Own.
+              <span className="relative inline-block pl-6 sm:pl-14 lg:pl-20 -mt-1 sm:-mt-2">
+                <span className="hero-title-script block font-script font-bold text-[#FF6240] text-[68px] sm:text-[90px] lg:text-[108px] xl:text-[118px] leading-[1.04] pb-3.5 drop-shadow-[0_6px_24px_rgba(1,30,45,0.45)] origin-left">
+                  Your Own.
+                </span>
+                <svg
+                  className="hidden sm:block absolute left-6 sm:left-14 lg:left-20 right-2 bottom-0.5 h-3.5 text-[#FF7A59]/85 pointer-events-none"
+                  viewBox="0 0 360 14"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    className="hero-title-swoosh"
+                    d="M4 10 Q 130 2, 245 7 T 356 4"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
               </span>
             </h1>
 
-            <p className="hero-subtitle font-body text-[15px] sm:text-[16px] leading-[1.55] text-white/95 max-w-[420px] mt-4 drop-shadow-sm">
-              Discover extraordinary stays, unforgettable journeys and handpicked experiences.
-            </p>
+            <div className="hero-subtitle mt-3 sm:mt-4 ml-1 pl-4 border-l-2 border-[#FF5A36]/80 max-w-[440px]">
+              <p className="font-body text-[15px] sm:text-[16px] leading-[1.55] text-white/95 drop-shadow-sm">
+                Discover extraordinary stays, unforgettable journeys and handpicked experiences.
+              </p>
+              <span className="block mt-1.5 font-label text-[11px] uppercase tracking-[0.2em] text-[#BFE3EA]/80">
+                07°53&apos;N • Andaman &amp; Chao Phraya
+              </span>
+            </div>
 
             <div className="flex flex-wrap items-center gap-4 mt-7">
               <motion.a
