@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us &amp; FAQ — VacayyMode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'deep-slate': '#0F172A',
+        'muted-slate': '#475569',
+        'ice-border': '#E2E8F0',
+        'deep-ocean-teal': '#004668',
+        'midnight-lagoon': '#002E45',
+        'sunset-coral': '#FF5A36',
+        'sunset-coral-hover': '#E64825',
+        'warm-amber': '#F59E0B',
+        'emerald-green': '#10B981',
+        'crimson': '#DC2626',
+        'rose': '#EF4444',
+        'primary': '#004668',
+        'on-primary': '#FFFFFF',
+        'secondary': '#002E45',
+        'on-secondary': '#FFFFFF',
+        'surface-tint': '#E6F2FF',
+        'on-surface-tint': '#00344E',
+        'coral-tint': '#FFEDE9',
+        'on-coral-tint': '#8C1900',
+        'amber-tint': '#FFEEDE',
+        'on-amber-tint': '#653E00',
+        'emerald-tint': '#BEFFDB',
+        'on-emerald-tint': '#003824',
+        'crimson-tint': '#FFEDEA',
+        'on-crimson-tint': '#690005',
+        'outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&amp;family=Poppins:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .shadow-ocean {
+      box-shadow: 0 20px 50px -12px rgba(0, 70, 104, 0.12);
+    }
+    .editorial-container {
+      max-width: 1440px;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-coral-tint selection:text-on-coral-tint">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- GLOBAL HEADER (SHELL PARITY) -->
+    <header class="sticky top-0 z-40 w-full bg-deep-ocean-teal text-on-primary shadow-md">
+      <div class="w-full editorial-container mx-auto px-lg py-sm flex items-center justify-between gap-md">
+        <a href="../storefront-home/VacayyModeHome.html" class="flex items-center gap-sm text-on-primary shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sunset-coral text-deep-slate">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flight_takeoff</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg tracking-tight">VacayyMode</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-xl">
+          <a href="../hotel-search/HotelSearchResults.html" class="text-on-primary hover:text-coral-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Hotels</span>
+          </a>
+          <a href="../packages-catalog/HolidayPackagesCatalog.html" class="text-on-primary hover:text-coral-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Holiday Packages</span>
+          </a>
+          <a href="../find-booking/FindMyBooking.html" class="text-on-primary hover:text-coral-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Find My Booking</span>
+          </a>
+          <a href="../partner-onboarding/PartnerOnboarding.html" class="text-on-primary hover:text-coral-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Become a Partner</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <a href="../auth-portal/VacayyModeAuth.html" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface text-deep-ocean-teal hover:bg-surface-tint">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Login / Register</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. COMPACT DEEP OCEAN TEAL EDITORIAL BANNER -->
+    <section class="bg-gradient-to-br from-deep-ocean-teal to-midnight-lagoon text-on-primary py-2xl">
+      <div class="w-full editorial-container mx-auto px-lg flex flex-col gap-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-coral-tint">24/7 THAILAND CONCIERGE &amp; SUPPORT</span>
+        <h1 data-design-text-token="display-lg" class="font-headline text-headline-lg md:text-display-lg text-on-primary text-balance">
+          How Can We <span class="font-display italic text-coral-tint">Help You?</span>
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-surface-tint max-w-prose">
+          Reach our Bangkok hospitality desk directly or explore instant answers below.
+        </p>
+      </div>
+    </section>
+
+    <main class="flex-1 w-full editorial-container mx-auto px-lg py-2xl flex flex-col gap-2xl">
+
+      <!-- 2. CONTACT US TWO-COLUMN LAYOUT -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+        <!-- Left Deep Ocean Teal Contact Card -->
+        <aside class="lg:col-span-4 bg-deep-ocean-teal text-on-primary rounded-md p-xl shadow-ocean flex flex-col gap-lg">
+          <div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-primary">Bangkok Concierge Desk</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-surface-tint pt-xs">Direct support for travelers &amp; B2B partner agencies.</p>
+          </div>
+
+          <div class="flex flex-col gap-md">
+            <div class="flex items-start gap-sm">
+              <span class="material-symbols-outlined text-coral-tint" aria-hidden="true">call</span>
+              <div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-surface-tint">24/7 Hotline</p>
+                <p data-design-text-token="title-md" class="font-headline text-title-md text-on-primary tabular-nums">+66 0803002866</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-sm">
+              <span class="material-symbols-outlined text-coral-tint" aria-hidden="true">mail</span>
+              <div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-surface-tint">Email Support</p>
+                <p data-design-text-token="title-md" class="font-headline text-title-md text-on-primary">info@vacayymode.com</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-sm">
+              <span class="material-symbols-outlined text-coral-tint" aria-hidden="true">schedule</span>
+              <div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-surface-tint">Bangkok Office Hours</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-surface-tint">Mon – Sun: 08:00 – 22:00 ICT</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="#whatsapp" class="w-full inline-flex items-center justify-center gap-xs py-sm px-md rounded-full bg-emerald-tint text-on-emerald-tint hover:bg-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Chat on WhatsApp</span>
+          </a>
+        </aside>
+
+        <!-- Right Structured Inquiry/Feedback Form -->
+        <div class="lg:col-span-8 bg-surface rounded-md border border-ice-border p-xl shadow-sm flex flex-col gap-lg">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-slate">Send an Inquiry or Feedback</h2>
+
+          <form class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="inq-name" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Full Name *</label>
+              <input id="inq-name" type="text" placeholder="Your full name" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="inq-phone" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Phone *</label>
+              <input id="inq-phone" type="tel" placeholder="+66 81 234 5678" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="inq-email" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Email *</label>
+              <input id="inq-email" type="email" placeholder="you@example.com" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="inq-type" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Feedback Type</label>
+              <select id="inq-type" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+                <option>Booking Assistance</option>
+                <option>Custom Holiday Request</option>
+                <option>B2B Partner Support</option>
+                <option>General Feedback</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="inq-topic" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Related Topic</label>
+              <select id="inq-topic" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+                <option>Date / Guest Amendment</option>
+                <option>Voucher &amp; Tax Invoice</option>
+                <option>Refund Status</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="inq-product" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Product</label>
+              <select id="inq-product" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+                <option>Hotels</option>
+                <option>Holiday Packages</option>
+                <option>B2B Credit Wallet</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2 flex flex-col gap-xs">
+              <label for="inq-ref" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Booking Reference (Optional)</label>
+              <input id="inq-ref" type="text" placeholder="VM-2026-XXXXXX" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+            </div>
+            <div class="sm:col-span-2 flex flex-col gap-xs">
+              <label for="inq-msg" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Message *</label>
+              <textarea id="inq-msg" rows="3" placeholder="How can our Thailand specialists assist you?" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md"></textarea>
+            </div>
+            <div class="sm:col-span-2 flex justify-end">
+              <button type="submit" class="inline-flex items-center gap-xs px-xl py-md rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Submit Inquiry</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </section>
+
+      <!-- 3. SEARCHABLE FAQ WITH CATEGORY FILTER PILLS & ACCORDIONS -->
+      <section class="pt-xl border-t border-ice-border flex flex-col gap-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-slate">Frequently Asked Questions</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Instant clarity on bookings, multi-currency payments, and B2B agency accounts.</p>
+          </div>
+          <input id="faq-search" type="search" placeholder="Search FAQ keywords..." class="w-full md:w-72 rounded-full border-ice-border bg-surface px-md py-sm font-body text-body-md">
+        </div>
+
+        <div class="flex flex-wrap items-center gap-xs">
+          <button type="button" data-faq-cat="all" class="faq-pill px-md py-xs rounded-full bg-deep-ocean-teal text-on-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">All Topics</span>
+          </button>
+          <button type="button" data-faq-cat="bookings" class="faq-pill px-md py-xs rounded-full bg-surface border border-ice-border text-deep-slate">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Bookings &amp; Vouchers</span>
+          </button>
+          <button type="button" data-faq-cat="payments" class="faq-pill px-md py-xs rounded-full bg-surface border border-ice-border text-deep-slate">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Payments &amp; Currency</span>
+          </button>
+          <button type="button" data-faq-cat="cancellations" class="faq-pill px-md py-xs rounded-full bg-surface border border-ice-border text-deep-slate">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Cancellations &amp; Refunds</span>
+          </button>
+          <button type="button" data-faq-cat="b2b" class="faq-pill px-md py-xs rounded-full bg-surface border border-ice-border text-deep-slate">
+            <span data-design-text-token="label-md" class="font-label text-label-md">B2B Travel Agents</span>
+          </button>
+          <button type="button" data-faq-cat="packages" class="faq-pill px-md py-xs rounded-full bg-surface border border-ice-border text-deep-slate">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Holiday Packages</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-sm">
+          <article class="faq-item bg-surface rounded-md border border-ice-border p-lg" data-cat="bookings">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between gap-md text-left" aria-expanded="true">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">When do I receive my hotel voucher and official tax invoice?</span>
+              <span class="material-symbols-outlined text-deep-ocean-teal" aria-hidden="true">expand_less</span>
+            </button>
+            <p class="faq-body pt-sm font-body text-body-md text-muted-slate">Immediately upon payment confirmation. Both your Hotel Voucher and Official Tax Invoice are generated as a unified document on screen and emailed to your lead contact.</p>
+          </article>
+
+          <article class="faq-item bg-surface rounded-md border border-ice-border p-lg" data-cat="payments">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between gap-md text-left" aria-expanded="false">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">Which currencies are supported for checkout?</span>
+              <span class="material-symbols-outlined text-deep-ocean-teal" aria-hidden="true">expand_more</span>
+            </button>
+            <p hidden class="faq-body pt-sm font-body text-body-md text-muted-slate">You can browse rates in THB, USD, EUR, GBP, CHF, and AUD. All final settlements are processed transparently in Thai Baht (THB) with zero hidden FX markups.</p>
+          </article>
+
+          <article class="faq-item bg-surface rounded-md border border-ice-border p-lg" data-cat="b2b">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between gap-md text-left" aria-expanded="false">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">How do verified B2B travel agents use the Credit Wallet?</span>
+              <span class="material-symbols-outlined text-deep-ocean-teal" aria-hidden="true">expand_more</span>
+            </button>
+            <p hidden class="faq-body pt-sm font-body text-body-md text-muted-slate">Approved agencies receive a dedicated THB credit limit and can settle bookings with one click at checkout, with real-time running balance statements in the Agent Portal.</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.faq-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var exp = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!exp));
+          btn.parentElement.querySelector('.faq-body').hidden = exp;
+          btn.querySelector('.material-symbols-outlined').textContent = exp ? 'expand_more' : 'expand_less';
+        });
+      });
+
+      var pills = document.querySelectorAll('.faq-pill');
+      var items = document.querySelectorAll('.faq-item');
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var cat = pill.getAttribute('data-faq-cat');
+          pills.forEach(function (p) {
+            p.className = 'faq-pill px-md py-xs rounded-full bg-surface border border-ice-border text-deep-slate';
+          });
+          pill.className = 'faq-pill px-md py-xs rounded-full bg-deep-ocean-teal text-on-primary';
+          items.forEach(function (item) {
+            item.hidden = cat !== 'all' && item.getAttribute('data-cat') !== cat;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

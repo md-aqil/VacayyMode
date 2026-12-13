@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find My Booking — VacayyMode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'deep-slate': '#0F172A',
+        'muted-slate': '#475569',
+        'ice-border': '#E2E8F0',
+        'deep-ocean-teal': '#004668',
+        'midnight-lagoon': '#002E45',
+        'sunset-coral': '#FF5A36',
+        'sunset-coral-hover': '#E64825',
+        'warm-amber': '#F59E0B',
+        'emerald-green': '#10B981',
+        'crimson': '#DC2626',
+        'rose': '#EF4444',
+        'primary': '#004668',
+        'on-primary': '#FFFFFF',
+        'secondary': '#002E45',
+        'on-secondary': '#FFFFFF',
+        'surface-tint': '#E6F2FF',
+        'on-surface-tint': '#00344E',
+        'coral-tint': '#FFEDE9',
+        'on-coral-tint': '#8C1900',
+        'amber-tint': '#FFEEDE',
+        'on-amber-tint': '#653E00',
+        'emerald-tint': '#BEFFDB',
+        'on-emerald-tint': '#003824',
+        'crimson-tint': '#FFEDEA',
+        'on-crimson-tint': '#690005',
+        'outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&amp;family=Poppins:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sea-glass {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .frosted-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+    .shadow-ocean {
+      box-shadow: 0 20px 50px -12px rgba(0, 70, 104, 0.12);
+    }
+    .editorial-container {
+      max-width: 1440px;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-coral-tint selection:text-on-coral-tint">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- GLOBAL HEADER (SHELL PARITY) -->
+    <header class="sticky top-0 z-40 w-full bg-deep-ocean-teal text-on-primary shadow-md">
+      <div class="w-full editorial-container mx-auto px-lg py-sm flex items-center justify-between gap-md">
+        <a href="../storefront-home/VacayyModeHome.html" class="flex items-center gap-sm text-on-primary shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sunset-coral text-deep-slate">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flight_takeoff</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg tracking-tight">VacayyMode</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-xl">
+          <a href="../hotel-search/HotelSearchResults.html" class="text-on-primary hover:text-coral-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Hotels</span>
+          </a>
+          <a href="../packages-catalog/HolidayPackagesCatalog.html" class="text-on-primary hover:text-coral-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Holiday Packages</span>
+          </a>
+          <a href="FindMyBooking.html" class="text-coral-tint border-b-2 border-sunset-coral pb-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Find My Booking</span>
+          </a>
+          <a href="../partner-onboarding/PartnerOnboarding.html" class="text-on-primary hover:text-coral-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Become a Partner</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <a href="../auth-portal/VacayyModeAuth.html" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface text-deep-ocean-teal hover:bg-surface-tint transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Login / Register</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- SUBTLE COASTAL BACKDROP WITH FOCUSED FROSTED LOOKUP CARD -->
+    <main class="relative flex-1 flex items-center justify-center p-lg py-2xl overflow-hidden">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD88MRp9oNPDC9ZKaSBugQqh5rHrccRVtlAOXfjVWYHt-JQQ8P5vRUBHgylAYqB_x6iLWTGoPKQyWhfyYD9YToCQt7Yfraikcs46M_C8L3IA9P754JUMzKy0HeEPbuq0X8flCJnRCG_PeU7iyKni-5O85OeKo3bIv09-ip8VkjzVNZN0tU0fcWOQwBK9-G0hucryFzXbDFESpk4PwRJ1rJHRiUdmLP_gLQLnUIazWU8s9vcGAQEXeXQkOQ0ob5VBQ" alt="Thailand Andaman lagoon backdrop" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-midnight-lagoon/70"></div>
+
+      <div class="relative z-10 w-full max-w-2xl flex flex-col gap-lg">
+        <div class="frosted-card rounded-lg border border-ice-border shadow-ocean p-xl flex flex-col gap-lg">
+          <div class="flex flex-col gap-xs text-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-deep-ocean-teal">INSTANT TRIP LOOKUP</span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-slate text-balance">
+              Find Your <span class="font-display italic text-sunset-coral-hover">Booking.</span>
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate text-pretty">
+              Retrieve your live itinerary, hotel voucher, and official tax invoice without signing in.
+            </p>
+          </div>
+
+          <form id="lookup-form" class="flex flex-col gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="booking-ref" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Booking Reference *</label>
+              <input id="booking-ref" type="text" value="VM-2026-849201" placeholder="e.g., VM-2026-XXXXXX" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md tabular-nums">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="lead-email" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Lead Email *</label>
+                <input id="lead-email" type="email" value="thanawat.s@siamhorizon.co.th" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="booking-date" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Check-in Date (Optional)</label>
+                <input id="booking-date" type="date" value="2026-01-14" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+              </div>
+            </div>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-xs py-md rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Retrieve Booking &amp; Voucher</span>
+            </button>
+          </form>
+
+          <!-- Live Revealed Booking Details -->
+          <div id="lookup-result" class="pt-lg border-t border-ice-border flex flex-col gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span class="px-sm py-xs rounded-full bg-emerald-tint text-on-emerald-tint">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Confirmed</span>
+                </span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate tabular-nums">VM-2026-849201</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-deep-slate tabular-nums">THB 24,100</span>
+            </div>
+
+            <div class="p-md rounded-sm bg-canvas border border-ice-border flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">Avani+ Riverside Bangkok Hotel</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">14 Jan – 19 Jan 2026 (5 Nights) • Deluxe River View King (BB)</p>
+              </div>
+              <a href="../booking-confirmation/UnifiedConfirmation.html" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-deep-ocean-teal text-on-primary hover:bg-midnight-lagoon shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">receipt_long</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">View Voucher &amp; Invoice</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RICH EDITORIAL FOOTER (SHELL PARITY) -->
+    <footer class="bg-gradient-to-b from-deep-ocean-teal to-midnight-lagoon text-on-primary">
+      <div class="w-full editorial-container mx-auto px-lg py-xl flex flex-wrap items-center justify-between gap-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-tint">© 2026 VacayyMode. All rights reserved.</p>
+        <div class="flex items-center gap-lg">
+          <a href="../support-faq/ContactAndFAQ.html" data-design-text-token="label-md" class="font-label text-label-md text-surface-tint hover:text-coral-tint">Contact &amp; FAQ</a>
+          <a href="../editorial-legal/AboutAndLegal.html" data-design-text-token="label-md" class="font-label text-label-md text-surface-tint hover:text-coral-tint">About &amp; Legal</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById('lookup-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('lookup-result').hidden = false;
+    });
+  </script>
+
+
+
+</body></html>

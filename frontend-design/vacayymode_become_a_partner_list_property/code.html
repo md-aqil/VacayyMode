@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Become a Partner &amp; List Your Property — VacayyMode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'deep-slate': '#0F172A',
+        'muted-slate': '#475569',
+        'ice-border': '#E2E8F0',
+        'deep-ocean-teal': '#004668',
+        'midnight-lagoon': '#002E45',
+        'sunset-coral': '#FF5A36',
+        'sunset-coral-hover': '#E64825',
+        'warm-amber': '#F59E0B',
+        'emerald-green': '#10B981',
+        'crimson': '#DC2626',
+        'rose': '#EF4444',
+        'primary': '#004668',
+        'on-primary': '#FFFFFF',
+        'secondary': '#002E45',
+        'on-secondary': '#FFFFFF',
+        'surface-tint': '#E6F2FF',
+        'on-surface-tint': '#00344E',
+        'coral-tint': '#FFEDE9',
+        'on-coral-tint': '#8C1900',
+        'amber-tint': '#FFEEDE',
+        'on-amber-tint': '#653E00',
+        'emerald-tint': '#BEFFDB',
+        'on-emerald-tint': '#003824',
+        'crimson-tint': '#FFEDEA',
+        'on-crimson-tint': '#690005',
+        'outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&amp;family=Poppins:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .shadow-ocean {
+      box-shadow: 0 20px 50px -12px rgba(0, 70, 104, 0.12);
+    }
+    .editorial-container {
+      max-width: 1440px;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-coral-tint selection:text-on-coral-tint">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- GLOBAL HEADER (SHELL PARITY) -->
+    <header class="sticky top-0 z-40 w-full bg-deep-ocean-teal text-on-primary shadow-md">
+      <div class="w-full editorial-container mx-auto px-lg py-sm flex items-center justify-between gap-md">
+        <a href="../storefront-home/VacayyModeHome.html" class="flex items-center gap-sm text-on-primary shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sunset-coral text-deep-slate">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flight_takeoff</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg tracking-tight">VacayyMode</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-xl">
+          <a href="../hotel-search/HotelSearchResults.html" class="text-on-primary hover:text-coral-tint">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Hotels</span>
+          </a>
+          <a href="../packages-catalog/HolidayPackagesCatalog.html" class="text-on-primary hover:text-coral-tint">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Holiday Packages</span>
+          </a>
+          <a href="../find-booking/FindMyBooking.html" class="text-on-primary hover:text-coral-tint">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Find My Booking</span>
+          </a>
+          <a href="PartnerOnboarding.html" class="text-coral-tint border-b-2 border-sunset-coral pb-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Become a Partner</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <a href="../auth-portal/VacayyModeAuth.html" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface text-deep-ocean-teal">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Login / Register</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="bg-gradient-to-br from-deep-ocean-teal to-midnight-lagoon text-on-primary py-2xl">
+      <div class="w-full editorial-container mx-auto px-lg flex flex-col gap-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-coral-tint">B2B AGENCIES &amp; THAI HOSPITALITY</span>
+        <h1 data-design-text-token="display-lg" class="font-headline text-headline-lg md:text-display-lg text-on-primary text-balance">
+          Grow Your Thailand Business with <span class="font-display italic text-coral-tint">VacayyMode.</span>
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-surface-tint max-w-prose">
+          Join Thailand’s fastest-growing luxury distribution network as a verified B2B travel agency or direct resort partner.
+        </p>
+
+        <!-- Partner Mode Switch -->
+        <div class="inline-flex p-xs rounded-full bg-surface/15 border border-on-primary/25 self-start">
+          <button type="button" id="tab-b2b" class="px-lg py-xs rounded-full bg-surface text-deep-ocean-teal">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Become a Partner (B2B)</span>
+          </button>
+          <button type="button" id="tab-property" class="px-lg py-xs rounded-full text-on-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">List Your Property</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main class="flex-1 w-full editorial-container mx-auto px-lg py-2xl flex flex-col gap-2xl">
+
+      <!-- BENEFIT CARDS -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+        <div class="bg-surface rounded-md border border-ice-border p-lg flex flex-col gap-sm">
+          <span class="w-10 h-10 rounded-full bg-surface-tint text-deep-ocean-teal flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sell</span>
+          </span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">Wholesale Thailand Rates</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Contracted net rates across 1,200+ luxury resorts &amp; boutique villas.</p>
+        </div>
+        <div class="bg-surface rounded-md border border-ice-border p-lg flex flex-col gap-sm">
+          <span class="w-10 h-10 rounded-full bg-surface-tint text-deep-ocean-teal flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+          </span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">Instant B2B Credit Wallet</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Settle bookings immediately with live credit limits and monthly statements.</p>
+        </div>
+        <div class="bg-surface rounded-md border border-ice-border p-lg flex flex-col gap-sm">
+          <span class="w-10 h-10 rounded-full bg-surface-tint text-deep-ocean-teal flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+          </span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">Automated Voucher + Invoice</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">White-label-ready unified vouchers and official Thai tax invoices.</p>
+        </div>
+        <div class="bg-surface rounded-md border border-ice-border p-lg flex flex-col gap-sm">
+          <span class="w-10 h-10 rounded-full bg-surface-tint text-deep-ocean-teal flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          </span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">Dedicated Agent Dashboard</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Build client quotations, manage markups, and track all bookings in one place.</p>
+        </div>
+      </section>
+
+      <!-- PARTNER APPLICATION FORM -->
+      <section class="bg-surface rounded-lg border border-ice-border shadow-ocean p-xl max-w-3xl w-full mx-auto flex flex-col gap-lg">
+        <div>
+          <h2 id="form-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-slate">B2B Travel Agency Application</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Our partner onboarding team reviews trade licenses within 24 business hours.</p>
+        </div>
+
+        <form class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <div class="sm:col-span-2 flex flex-col gap-xs">
+            <label for="partner-org" id="org-label" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Agency Name *</label>
+            <input id="partner-org" type="text" placeholder="Siam Horizon Travels Co., Ltd." class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="partner-contact" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Contact Person *</label>
+            <input id="partner-contact" type="text" placeholder="Full name" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="partner-email" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Business Email *</label>
+            <input id="partner-email" type="email" placeholder="partners@agency.com" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="partner-phone" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Phone Number *</label>
+            <input id="partner-phone" type="tel" placeholder="+66 2 000 0000" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="partner-city" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Country / City *</label>
+            <input id="partner-city" type="text" placeholder="Bangkok, Thailand" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+          </div>
+
+          <!-- Trade / Property License Upload Dropzone -->
+          <div class="sm:col-span-2 flex flex-col gap-xs">
+            <span id="license-label" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Trade License Upload (PDF / JPG) *</span>
+            <label class="p-lg rounded-md border-2 border-dashed border-deep-ocean-teal/30 bg-canvas flex flex-col items-center justify-center gap-xs cursor-pointer hover:bg-surface-tint/40 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-sm text-deep-ocean-teal" aria-hidden="true">cloud_upload</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Click to upload TAT / Business License</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Maximum file size 10 MB</span>
+              <input type="file" class="sr-only">
+            </label>
+          </div>
+
+          <div class="sm:col-span-2 pt-sm">
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-xs py-md rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Submit Application</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabB2B = document.getElementById('tab-b2b');
+      var tabProp = document.getElementById('tab-property');
+      var heading = document.getElementById('form-heading');
+      var orgLabel = document.getElementById('org-label');
+      var licLabel = document.getElementById('license-label');
+
+      tabB2B.addEventListener('click', function () {
+        tabB2B.className = 'px-lg py-xs rounded-full bg-surface text-deep-ocean-teal';
+        tabProp.className = 'px-lg py-xs rounded-full text-on-primary';
+        heading.textContent = 'B2B Travel Agency Application';
+        orgLabel.textContent = 'Agency Name *';
+        licLabel.textContent = 'Trade License Upload (PDF / JPG) *';
+      });
+
+      tabProp.addEventListener('click', function () {
+        tabProp.className = 'px-lg py-xs rounded-full bg-surface text-deep-ocean-teal';
+        tabB2B.className = 'px-lg py-xs rounded-full text-on-primary';
+        heading.textContent = 'List Your Thailand Property';
+        orgLabel.textContent = 'Hotel / Resort / Villa Name *';
+        licLabel.textContent = 'Property Hotel License Upload (PDF / JPG) *';
+      });
+    })();
+  </script>
+
+
+
+</body></html>

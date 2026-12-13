@@ -1,0 +1,670 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thailand Holiday Packages — VacayyMode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'deep-slate': '#0F172A',
+        'muted-slate': '#475569',
+        'ice-border': '#E2E8F0',
+        'deep-ocean-teal': '#004668',
+        'midnight-lagoon': '#002E45',
+        'sunset-coral': '#FF5A36',
+        'sunset-coral-hover': '#E64825',
+        'warm-amber': '#F59E0B',
+        'emerald-green': '#10B981',
+        'crimson': '#DC2626',
+        'rose': '#EF4444',
+        'primary': '#004668',
+        'on-primary': '#FFFFFF',
+        'secondary': '#002E45',
+        'on-secondary': '#FFFFFF',
+        'surface-tint': '#E6F2FF',
+        'on-surface-tint': '#00344E',
+        'coral-tint': '#FFEDE9',
+        'on-coral-tint': '#8C1900',
+        'amber-tint': '#FFEEDE',
+        'on-amber-tint': '#653E00',
+        'emerald-tint': '#BEFFDB',
+        'on-emerald-tint': '#003824',
+        'crimson-tint': '#FFEDEA',
+        'on-crimson-tint': '#690005',
+        'outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&amp;family=Poppins:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sea-glass {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .shadow-ocean {
+      box-shadow: 0 20px 50px -12px rgba(0, 70, 104, 0.12);
+    }
+    .editorial-container {
+      max-width: 1440px;
+    }
+    .postcard-tilt {
+      transform: rotate(2.5deg);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-coral-tint selection:text-on-coral-tint">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- GLOBAL HEADER (SHELL PARITY) -->
+    <header class="sticky top-0 z-40 w-full bg-deep-ocean-teal text-on-primary shadow-md">
+      <div class="w-full editorial-container mx-auto px-lg py-sm flex items-center justify-between gap-md">
+        <a href="../storefront-home/VacayyModeHome.html" class="flex items-center gap-sm text-on-primary shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sunset-coral text-deep-slate">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flight_takeoff</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg tracking-tight">VacayyMode</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-xl">
+          <a href="../hotel-search/HotelSearchResults.html" class="text-on-primary hover:text-coral-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Hotels</span>
+          </a>
+          <a href="HolidayPackagesCatalog.html" class="text-coral-tint border-b-2 border-sunset-coral pb-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Holiday Packages</span>
+          </a>
+          <a href="#find-booking" class="text-on-primary hover:text-coral-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Find My Booking</span>
+          </a>
+          <a href="#partner" class="text-on-primary hover:text-coral-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Become a Partner</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <div class="relative">
+            <label for="currency-switcher" class="sr-only">Select Currency</label>
+            <select id="currency-switcher" aria-label="Currency selector" class="appearance-none sea-glass text-on-primary rounded-full pl-md pr-xl py-xs font-label text-label-md cursor-pointer focus:outline-none focus:ring-2 focus:ring-sunset-coral">
+              <option value="THB" class="text-deep-slate bg-surface" selected>THB ฿</option>
+              <option value="USD" class="text-deep-slate bg-surface">USD $</option>
+              <option value="EUR" class="text-deep-slate bg-surface">EUR €</option>
+              <option value="GBP" class="text-deep-slate bg-surface">GBP £</option>
+              <option value="CHF" class="text-deep-slate bg-surface">CHF Fr</option>
+              <option value="AUD" class="text-deep-slate bg-surface">AUD A$</option>
+            </select>
+            <span class="material-symbols-outlined text-on-primary text-body-md pointer-events-none absolute right-sm top-1/2 -translate-y-1/2" aria-hidden="true">expand_more</span>
+          </div>
+
+          <button data-component-id="button-outline-with-icon" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface text-deep-ocean-teal hover:bg-surface-tint transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Login / Register</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. EDITORIAL TEAL-GRADIENT MINI-HERO WITH FLOATING POSTCARD VISUAL -->
+    <section class="relative bg-gradient-to-br from-deep-ocean-teal to-midnight-lagoon text-on-primary overflow-hidden">
+      <!-- Subtle dotted flight path arc -->
+      <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-20" viewBox="0 0 1440 420" fill="none" aria-hidden="true">
+        <path d="M120 340 C 420 120, 820 380, 1240 110" stroke="#E6F2FF" stroke-width="2" stroke-dasharray="6 8"></path>
+        <circle cx="1240" cy="110" r="5" fill="#FF5A36"></circle>
+      </svg>
+
+      <div class="relative z-10 w-full editorial-container mx-auto px-lg pt-2xl pb-3xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-md">
+          <div class="inline-flex items-center gap-sm">
+            <span class="w-8 h-px bg-coral-tint"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-coral-tint">CURATED THAILAND JOURNEYS</span>
+          </div>
+          <h1 data-design-text-token="display-lg" class="font-headline text-headline-lg md:text-display-lg text-on-primary text-balance">
+            Handcrafted Thailand <span class="font-display italic text-coral-tint font-bold">Escapes.</span>
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-surface-tint max-w-prose text-pretty">
+            Seamless multi-island itineraries combining handpicked 4★ &amp; 5★ resorts, private longtail charters, and local concierge support across every region.
+          </p>
+        </div>
+
+        <!-- Floating Postcard Visual -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="postcard-tilt bg-surface text-deep-slate rounded-md p-sm shadow-ocean max-w-sm w-full border border-ice-border">
+            <div class="relative rounded-sm overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsu7tztiCLSVb-krgLKLtCiMVYXhbCTPpWHiF00J-_cCF_YXKNeUtQfmy0seVshTOfOMSXfVeNN8-4z5sbDhSWbCGG4y75mdS_zZd0VYThL21y_ZP-e4jVO-zduIBcDFrP4t4K9LT24NaAxqrJ70Whzhm3R8ybPgC_mG9_seeNmfhhTt93ADM6z58UDVWiv2A1L3GgDxrf9A11rOtJ-O8TNZO2nOm1bAoaahD-KYBtt-yax3AoED7DoQsQzg" alt="Andaman turquoise bay and limestone cliffs" class="w-full h-48 object-cover">
+              <span class="absolute top-sm right-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-midnight-lagoon/80 text-on-primary">
+                <span class="material-symbols-outlined text-body-sm text-warm-amber" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">THAILAND • 2026</span>
+              </span>
+            </div>
+            <div class="pt-sm px-xs pb-xs flex items-center justify-between gap-sm">
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Phuket &amp; Phi Phi 4N/5D</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">From THB 12,000 / person</p>
+              </div>
+              <a href="../package-detail/PackageItineraryDetail.html" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">View</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SEARCH / FILTER BAR -->
+    <section aria-label="Filter holiday packages" class="relative z-20 w-full editorial-container mx-auto px-lg -mt-xl">
+      <div class="bg-surface rounded-lg border border-ice-border shadow-ocean p-lg flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
+        <!-- Destination Select -->
+        <div class="flex flex-col gap-xs lg:w-64">
+          <label for="filter-destination" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Destination</label>
+          <div class="relative">
+            <select id="filter-destination" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm pl-md pr-xl focus:border-deep-ocean-teal focus:ring-deep-ocean-teal">
+              <option value="all">All Thailand Regions</option>
+              <option value="phuket">Phuket &amp; Phi Phi</option>
+              <option value="krabi">Krabi &amp; Andaman</option>
+              <option value="bangkok-samui">Bangkok &amp; Koh Samui</option>
+              <option value="chiang-mai">Chiang Mai &amp; North</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Duration Pills -->
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Duration</span>
+          <div id="duration-pills" class="flex flex-wrap items-center gap-xs">
+            <button type="button" data-duration="all" class="duration-pill px-md py-xs rounded-full bg-deep-ocean-teal text-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">All</span>
+            </button>
+            <button type="button" data-duration="2-3" class="duration-pill px-md py-xs rounded-full bg-canvas border border-ice-border text-deep-slate hover:bg-surface-tint transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">2–3 Days</span>
+            </button>
+            <button type="button" data-duration="4-5" class="duration-pill px-md py-xs rounded-full bg-canvas border border-ice-border text-deep-slate hover:bg-surface-tint transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">4–5 Days</span>
+            </button>
+            <button type="button" data-duration="5-8" class="duration-pill px-md py-xs rounded-full bg-canvas border border-ice-border text-deep-slate hover:bg-surface-tint transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">5–8 Days</span>
+            </button>
+            <button type="button" data-duration="2-9" class="duration-pill px-md py-xs rounded-full bg-canvas border border-ice-border text-deep-slate hover:bg-surface-tint transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">2–9 Days</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Budget Range Slider -->
+        <div class="flex flex-col gap-xs lg:w-72">
+          <div class="flex items-center justify-between">
+            <label for="budget-slider" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Max Budget / Person</label>
+            <span id="budget-readout" data-design-text-token="label-md" class="font-headline text-label-md text-deep-ocean-teal tabular-nums">THB 45,000</span>
+          </div>
+          <input id="budget-slider" type="range" min="8000" max="45000" step="1000" value="45000" class="w-full accent-sunset-coral cursor-pointer">
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 3-COLUMN PACKAGES CATALOG GRID -->
+    <main class="flex-1 w-full editorial-container mx-auto px-lg py-2xl flex flex-col gap-xl">
+      <div class="flex flex-wrap items-baseline justify-between gap-md">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-slate">Curated Holiday Packages</h2>
+          <p id="results-count" data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Showing 6 handcrafted Thailand itineraries</p>
+        </div>
+        <button id="reset-filters-btn" type="button" class="text-deep-ocean-teal hover:underline">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Reset All Filters</span>
+        </button>
+      </div>
+
+      <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+
+        <!-- Card 1 -->
+        <article class="package-card bg-surface rounded-md border border-ice-border overflow-hidden flex flex-col h-full shadow-sm hover:shadow-ocean transition-shadow duration-card-hover" data-dest="phuket" data-days="5" data-price="12000">
+          <div class="relative aspect-[16/10] overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsu7tztiCLSVb-krgLKLtCiMVYXhbCTPpWHiF00J-_cCF_YXKNeUtQfmy0seVshTOfOMSXfVeNN8-4z5sbDhSWbCGG4y75mdS_zZd0VYThL21y_ZP-e4jVO-zduIBcDFrP4t4K9LT24NaAxqrJ70Whzhm3R8ybPgC_mG9_seeNmfhhTt93ADM6z58UDVWiv2A1L3GgDxrf9A11rOtJ-O8TNZO2nOm1bAoaahD-KYBtt-yax3AoED7DoQsQzg" alt="Phuket and Phi Phi turquoise bay" class="w-full h-full object-cover">
+            <span class="absolute top-md left-md px-sm py-xs rounded-full bg-surface/95 text-deep-slate">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4 Nights / 5 Days</span>
+            </span>
+            <span class="absolute top-md right-md inline-flex items-center gap-xs px-sm py-xs rounded-full bg-amber-tint text-on-amber-tint">
+              <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4.9</span>
+            </span>
+          </div>
+          <div class="p-lg flex flex-col justify-between gap-md flex-1">
+            <div class="flex flex-col gap-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate text-balance">Phuket &amp; Phi Phi 4N/5D Escape</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate text-pretty">Maya Bay speedboat charter, Patong beachfront resort &amp; Phang Nga limestone caves.</p>
+              <div class="flex flex-wrap items-center gap-md pt-xs text-deep-ocean-teal">
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">hotel</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Hotel</span>
+                </span>
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">directions_car</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Transfers</span>
+                </span>
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">tour</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Guided Tours</span>
+                </span>
+              </div>
+            </div>
+            <div class="pt-md border-t border-ice-border flex items-center justify-between gap-sm">
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Starting from</p>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-slate tabular-nums" data-thb="12000">THB 12,000</p>
+              </div>
+              <a href="../package-detail/PackageItineraryDetail.html" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">View Itinerary &amp; Book</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="package-card bg-surface rounded-md border border-ice-border overflow-hidden flex flex-col h-full shadow-sm hover:shadow-ocean transition-shadow duration-card-hover" data-dest="bangkok-samui" data-days="7" data-price="24500">
+          <div class="relative aspect-[16/10] overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrArolnXZq67ytKoL38K-cFjReV9stl_cPezwV9678-62Hv1_tvAa-ePRu94WK9aO4BoEVxnLoZGtaDEuqMXqTTneie3hNT03hd4gy5PjzTYMvf9CwKFGcKW9UyoJ0EpK20UCqsaIz5Am98QkaEP-Kf8-xwDRP76sFa9yNhOwH8YSkrFX9cT08TLyn0vYyIJHJqrGmBaOGdHltijlqYwSGhQpWifdZ7TVNxpRUJzdjXjPOXBwLrmkkbPUHix" alt="Bangkok skyline and Koh Samui beachfront villa" class="w-full h-full object-cover">
+            <span class="absolute top-md left-md px-sm py-xs rounded-full bg-surface/95 text-deep-slate">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">6 Nights / 7 Days</span>
+            </span>
+            <span class="absolute top-md right-md inline-flex items-center gap-xs px-sm py-xs rounded-full bg-amber-tint text-on-amber-tint">
+              <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4.8</span>
+            </span>
+          </div>
+          <div class="p-lg flex flex-col justify-between gap-md flex-1">
+            <div class="flex flex-col gap-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate text-balance">Bangkok Skyline &amp; Koh Samui Luxe</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate text-pretty">Chao Phraya dinner cruise, Grand Palace private tour &amp; Samui cove pool villa.</p>
+              <div class="flex flex-wrap items-center gap-md pt-xs text-deep-ocean-teal">
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">hotel</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Hotel</span>
+                </span>
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">directions_car</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Transfers</span>
+                </span>
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">tour</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Guided Tours</span>
+                </span>
+              </div>
+            </div>
+            <div class="pt-md border-t border-ice-border flex items-center justify-between gap-sm">
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Starting from</p>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-slate tabular-nums" data-thb="24500">THB 24,500</p>
+              </div>
+              <a href="../package-detail/PackageItineraryDetail.html" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">View Itinerary &amp; Book</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="package-card bg-surface rounded-md border border-ice-border overflow-hidden flex flex-col h-full shadow-sm hover:shadow-ocean transition-shadow duration-card-hover" data-dest="chiang-mai" data-days="4" data-price="14900">
+          <div class="relative aspect-[16/10] overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTJ0RU8vk4-bDuzvEXwTbmQA8n2Ys01IQipAJcdzYTfxEKzOQ5V_BQNz4Tt5oyzpa8MecJ7JTMC73zrgp_DsyJFu1zKyHQK2s8ofZCZS6d4FHFUSLuJuFV00fUV8rNfE6MYqlEkjGZW22752NK7QpfokR1vfnL5UUJZRbIvf79DJMmqr2LN9RcHX3f-Y-8PL4CAm2Q5vnrLH01mYk4EXWd5MPufl5HD3zZ_QhZgSA3l8GyVBmsLgM1AdE" alt="Chiang Mai golden temple in misty hills" class="w-full h-full object-cover">
+            <span class="absolute top-md left-md px-sm py-xs rounded-full bg-surface/95 text-deep-slate">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">3 Nights / 4 Days</span>
+            </span>
+            <span class="absolute top-md right-md inline-flex items-center gap-xs px-sm py-xs rounded-full bg-amber-tint text-on-amber-tint">
+              <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4.9</span>
+            </span>
+          </div>
+          <div class="p-lg flex flex-col justify-between gap-md flex-1">
+            <div class="flex flex-col gap-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate text-balance">Chiang Mai Lanterns &amp; Highlands</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate text-pretty">Doi Suthep sunrise blessing, ethical elephant sanctuary &amp; riverside boutique stay.</p>
+              <div class="flex flex-wrap items-center gap-md pt-xs text-deep-ocean-teal">
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">hotel</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Hotel</span>
+                </span>
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">directions_car</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Transfers</span>
+                </span>
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">tour</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Guided Tours</span>
+                </span>
+              </div>
+            </div>
+            <div class="pt-md border-t border-ice-border flex items-center justify-between gap-sm">
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Starting from</p>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-slate tabular-nums" data-thb="14900">THB 14,900</p>
+              </div>
+              <a href="../package-detail/PackageItineraryDetail.html" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">View Itinerary &amp; Book</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="package-card bg-surface rounded-md border border-ice-border overflow-hidden flex flex-col h-full shadow-sm hover:shadow-ocean transition-shadow duration-card-hover" data-dest="krabi" data-days="3" data-price="9800">
+          <div class="relative aspect-[16/10] overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBuV9jF2MfbV5iml29MvpiyijfLkJnksfmYqDUrnxcJ-qg6GSkFRdnMzEZBxcG0-cVmc-RnLr68zt24cqNP783CpYkhKdHExP_TH5wjvuNfMJfi-unJjEqAXQgjrjRhaIG73seDLXPlzsH3gGObkxSsEa4MyJEZjVf6aaPCDh1SgdTZhGqZ8gmWnwTIC_kg1Eltnj9hrxxpWfeWNvUyPU1OjCRu2qEeNOai3S9tgVun7bRchGA" alt="Krabi Railay Beach longtail boats" class="w-full h-full object-cover">
+            <span class="absolute top-md left-md px-sm py-xs rounded-full bg-surface/95 text-deep-slate">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">2 Nights / 3 Days</span>
+            </span>
+            <span class="absolute top-md right-md inline-flex items-center gap-xs px-sm py-xs rounded-full bg-amber-tint text-on-amber-tint">
+              <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4.7</span>
+            </span>
+          </div>
+          <div class="p-lg flex flex-col justify-between gap-md flex-1">
+            <div class="flex flex-col gap-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate text-balance">Krabi Railay Cliff &amp; Lagoon Hop</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate text-pretty">4-Island snorkeling expedition, Emerald Pool thermal springs &amp; cliffside dining.</p>
+              <div class="flex flex-wrap items-center gap-md pt-xs text-deep-ocean-teal">
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">hotel</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Hotel</span>
+                </span>
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">directions_car</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Transfers</span>
+                </span>
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">tour</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Guided Tours</span>
+                </span>
+              </div>
+            </div>
+            <div class="pt-md border-t border-ice-border flex items-center justify-between gap-sm">
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Starting from</p>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-slate tabular-nums" data-thb="9800">THB 9,800</p>
+              </div>
+              <a href="../package-detail/PackageItineraryDetail.html" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">View Itinerary &amp; Book</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="package-card bg-surface rounded-md border border-ice-border overflow-hidden flex flex-col h-full shadow-sm hover:shadow-ocean transition-shadow duration-card-hover" data-dest="phuket" data-days="8" data-price="36500">
+          <div class="relative aspect-[16/10] overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEWb3xioU-FhAdGsIa1sKFmu36nhAe15uKah_dHiTLD0gZBjJx6_BPDyvj2v03O5CPPymcx6QbgYivkg2a9c3w2R9k7Umd6jenmjUwVuZJzWd3Hk83-2Y7saurOFAqHjajdnW6t758h_HoiX7EWbw03IULebbt2MAPZWxZj5Z7slKiCJ9nafdth3_82urq-FJcE0Iy1pyxCZ1H-kkAwoKsdqf_LSx7PDFJtrbnvMGfLsbFHD2Fg1mQOLKn" alt="Yao Noi infinity pool overlooking Phang Nga Bay" class="w-full h-full object-cover">
+            <span class="absolute top-md left-md px-sm py-xs rounded-full bg-surface/95 text-deep-slate">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">7 Nights / 8 Days</span>
+            </span>
+            <span class="absolute top-md right-md inline-flex items-center gap-xs px-sm py-xs rounded-full bg-amber-tint text-on-amber-tint">
+              <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">5.0</span>
+            </span>
+          </div>
+          <div class="p-lg flex flex-col justify-between gap-md flex-1">
+            <div class="flex flex-col gap-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate text-balance">Andaman Private Yacht &amp; Villa Odyssey</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate text-pretty">Koh Yao Noi pool villa sanctuary, Similan diving charter &amp; private beach chef.</p>
+              <div class="flex flex-wrap items-center gap-md pt-xs text-deep-ocean-teal">
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">hotel</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Hotel</span>
+                </span>
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">directions_car</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Transfers</span>
+                </span>
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">tour</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Guided Tours</span>
+                </span>
+              </div>
+            </div>
+            <div class="pt-md border-t border-ice-border flex items-center justify-between gap-sm">
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Starting from</p>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-slate tabular-nums" data-thb="36500">THB 36,500</p>
+              </div>
+              <a href="../package-detail/PackageItineraryDetail.html" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">View Itinerary &amp; Book</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="package-card bg-surface rounded-md border border-ice-border overflow-hidden flex flex-col h-full shadow-sm hover:shadow-ocean transition-shadow duration-card-hover" data-dest="bangkok-samui" data-days="9" data-price="42000">
+          <div class="relative aspect-[16/10] overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4Ern05gl7lsfXW94NTNtGxX7BMABp7zyQmwf418buQ-DSawKSgKy_jhFoVpSEriJ3LWpbQzwJQ0cfUfKDPLBQC-p_jHj9nxSzovh70MgFosrD-4WIqWHFrGRNBs-poPQg6X8H55klEYODCtI2fO97pDc3noNznUp1rP3yVI0bj0q5xWKJrHNxBB5qt2rclbruoFp1y40xZECBXLuE7bafnxIEQiOOzmZwH_j_XW4ZD32T-A" alt="Koh Samui palm cove at golden hour" class="w-full h-full object-cover">
+            <span class="absolute top-md left-md px-sm py-xs rounded-full bg-surface/95 text-deep-slate">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">8 Nights / 9 Days</span>
+            </span>
+            <span class="absolute top-md right-md inline-flex items-center gap-xs px-sm py-xs rounded-full bg-amber-tint text-on-amber-tint">
+              <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4.9</span>
+            </span>
+          </div>
+          <div class="p-lg flex flex-col justify-between gap-md flex-1">
+            <div class="flex flex-col gap-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate text-balance">Grand Thailand North-to-South Trail</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate text-pretty">Bangkok riverside heritage, Chiang Mai misty hills &amp; Koh Samui Ang Thong cruise.</p>
+              <div class="flex flex-wrap items-center gap-md pt-xs text-deep-ocean-teal">
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">hotel</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Hotel</span>
+                </span>
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">directions_car</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Transfers</span>
+                </span>
+                <span class="inline-flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">tour</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Guided Tours</span>
+                </span>
+              </div>
+            </div>
+            <div class="pt-md border-t border-ice-border flex items-center justify-between gap-sm">
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Starting from</p>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-slate tabular-nums" data-thb="42000">THB 42,000</p>
+              </div>
+              <a href="../package-detail/PackageItineraryDetail.html" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">View Itinerary &amp; Book</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- RICH EDITORIAL FOOTER (SHELL PARITY) -->
+    <footer class="bg-gradient-to-b from-deep-ocean-teal to-midnight-lagoon text-on-primary relative overflow-hidden mt-2xl">
+      <div class="relative z-10 w-full editorial-container mx-auto px-lg py-2xl flex flex-col gap-xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-xl">
+          <div class="lg:col-span-4 flex flex-col gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sunset-coral text-deep-slate">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flight_takeoff</span>
+              </span>
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">VacayyMode</span>
+            </div>
+            <p data-design-text-token="headline-sm" class="font-display italic text-headline-sm text-surface-tint">
+              Thailand Is Better When You Explore More.
+            </p>
+          </div>
+          <div class="lg:col-span-2 flex flex-col gap-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Contact Us</h3>
+            <a href="tel:+660803002866" data-design-text-token="body-md" class="font-body text-body-md text-surface-tint">+66 0803002866</a>
+            <a href="mailto:info@vacayymode.com" data-design-text-token="body-md" class="font-body text-body-md text-surface-tint">info@vacayymode.com</a>
+          </div>
+          <div class="lg:col-span-2 flex flex-col gap-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Company</h3>
+            <a href="#about" data-design-text-token="body-md" class="font-body text-body-md text-surface-tint">About Us</a>
+            <a href="#faq" data-design-text-token="body-md" class="font-body text-body-md text-surface-tint">FAQ</a>
+          </div>
+          <div class="lg:col-span-4 flex flex-col gap-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Policies &amp; Partners</h3>
+            <a href="#terms" data-design-text-token="body-md" class="font-body text-body-md text-surface-tint">Terms &amp; Conditions • Privacy Statement • Become a Partner</a>
+          </div>
+        </div>
+        <div class="pt-lg border-t border-on-primary/15 flex flex-wrap items-center justify-between gap-sm">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-tint">© 2026 VacayyMode. All rights reserved.</p>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-surface-tint whitespace-nowrap">THB ฿ • English</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var destSelect = document.getElementById('filter-destination');
+      var budgetSlider = document.getElementById('budget-slider');
+      var budgetReadout = document.getElementById('budget-readout');
+      var durationPills = document.querySelectorAll('.duration-pill');
+      var cards = document.querySelectorAll('.package-card');
+      var resultsCount = document.getElementById('results-count');
+      var resetBtn = document.getElementById('reset-filters-btn');
+      var activeDuration = 'all';
+
+      function matchDuration(days, filter) {
+        if (filter === 'all') return true;
+        if (filter === '2-3') return days >= 2 && days <= 3;
+        if (filter === '4-5') return days >= 4 && days <= 5;
+        if (filter === '5-8') return days >= 5 && days <= 8;
+        if (filter === '2-9') return days >= 2 && days <= 9;
+        return true;
+      }
+
+      function applyFilters() {
+        var dest = destSelect.value;
+        var maxBudget = parseInt(budgetSlider.value, 10);
+        budgetReadout.textContent = 'THB ' + maxBudget.toLocaleString('en-US');
+
+        var visible = 0;
+        cards.forEach(function (card) {
+          var cDest = card.getAttribute('data-dest');
+          var cDays = parseInt(card.getAttribute('data-days'), 10);
+          var cPrice = parseInt(card.getAttribute('data-price'), 10);
+          var show = (dest === 'all' || cDest === dest) && matchDuration(cDays, activeDuration) && cPrice <= maxBudget;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        resultsCount.textContent = 'Showing ' + visible + ' handcrafted Thailand ' + (visible === 1 ? 'itinerary' : 'itineraries');
+      }
+
+      durationPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeDuration = pill.getAttribute('data-duration');
+          durationPills.forEach(function (p) {
+            p.classList.remove('bg-deep-ocean-teal', 'text-on-primary');
+            p.classList.add('bg-canvas', 'border', 'border-ice-border', 'text-deep-slate');
+          });
+          pill.classList.remove('bg-canvas', 'border', 'border-ice-border', 'text-deep-slate');
+          pill.classList.add('bg-deep-ocean-teal', 'text-on-primary');
+          applyFilters();
+        });
+      });
+
+      destSelect.addEventListener('change', applyFilters);
+      budgetSlider.addEventListener('input', applyFilters);
+      resetBtn.addEventListener('click', function () {
+        destSelect.value = 'all';
+        budgetSlider.value = '45000';
+        activeDuration = 'all';
+        durationPills[0].click();
+      });
+    })();
+  </script>
+
+
+
+</body></html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Partner Portal Access — VacayyMode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'deep-slate': '#0F172A',
+        'muted-slate': '#475569',
+        'ice-border': '#E2E8F0',
+        'deep-ocean-teal': '#004668',
+        'midnight-lagoon': '#002E45',
+        'sunset-coral': '#FF5A36',
+        'sunset-coral-hover': '#E64825',
+        'warm-amber': '#F59E0B',
+        'emerald-green': '#10B981',
+        'crimson': '#DC2626',
+        'rose': '#EF4444',
+        'primary': '#004668',
+        'on-primary': '#FFFFFF',
+        'secondary': '#002E45',
+        'on-secondary': '#FFFFFF',
+        'surface-tint': '#E6F2FF',
+        'on-surface-tint': '#00344E',
+        'coral-tint': '#FFEDE9',
+        'on-coral-tint': '#8C1900',
+        'amber-tint': '#FFEEDE',
+        'on-amber-tint': '#653E00',
+        'emerald-tint': '#BEFFDB',
+        'on-emerald-tint': '#003824',
+        'crimson-tint': '#FFEDEA',
+        'on-crimson-tint': '#690005',
+        'outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&amp;family=Poppins:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .sea-glass {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .shadow-ocean {
+      box-shadow: 0 20px 50px -12px rgba(0, 70, 104, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-coral-tint selection:text-on-coral-tint">
+
+  <div class="min-h-[1024px] flex flex-col items-center justify-center p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Back to Storefront link -->
+    <div class="w-full max-w-5xl mb-md flex items-center justify-between">
+      <a href="../storefront-home/VacayyModeHome.html" class="inline-flex items-center gap-xs text-deep-ocean-teal hover:underline">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Back to VacayyMode</span>
+      </a>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">256-Bit Encrypted Access</span>
+    </div>
+
+    <!-- SPLIT-SCREEN EDITORIAL CARD (16px rounded -> rounded-md) -->
+    <main class="w-full max-w-5xl bg-surface rounded-md border border-ice-border shadow-ocean overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- LEFT PANEL (45% -> 5 cols, Deep Ocean Teal with coastal overlay, dotted plane path, tagline) -->
+      <aside class="lg:col-span-5 relative bg-deep-ocean-teal text-on-primary p-xl flex flex-col justify-between gap-xl overflow-hidden min-h-96">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD88MRp9oNPDC9ZKaSBugQqh5rHrccRVtlAOXfjVWYHt-JQQ8P5vRUBHgylAYqB_x6iLWTGoPKQyWhfyYD9YToCQt7Yfraikcs46M_C8L3IA9P754JUMzKy0HeEPbuq0X8flCJnRCG_PeU7iyKni-5O85OeKo3bIv09-ip8VkjzVNZN0tU0fcWOQwBK9-G0hucryFzXbDFESpk4PwRJ1rJHRiUdmLP_gLQLnUIazWU8s9vcGAQEXeXQkOQ0ob5VBQ" alt="Andaman coastal cliffs" class="absolute inset-0 w-full h-full object-cover opacity-35">
+        <div class="absolute inset-0 bg-gradient-to-b from-deep-ocean-teal/85 via-deep-ocean-teal/75 to-midnight-lagoon/95"></div>
+
+        <!-- Dotted plane path SVG -->
+        <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-25" viewBox="0 0 450 600" fill="none" aria-hidden="true">
+          <path d="M40 500 C 160 360, 280 410, 390 140" stroke="#E6F2FF" stroke-width="2" stroke-dasharray="6 8"></path>
+          <circle cx="390" cy="140" r="5" fill="#FF5A36"></circle>
+        </svg>
+
+        <div class="relative z-10 flex flex-col gap-lg">
+          <div class="flex items-center gap-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sunset-coral text-deep-slate">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flight_takeoff</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">VacayyMode</span>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-primary text-balance">
+              Welcome Back to <span class="font-display italic text-coral-tint">VacayyMode</span>
+            </h1>
+            <p data-design-text-token="headline-sm" class="font-display italic text-headline-sm text-surface-tint">
+              Thailand Is Better When You Explore More.
+            </p>
+          </div>
+        </div>
+
+        <!-- Traveler vs B2B Travel Agent Context Switch -->
+        <div class="relative z-10 flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-surface-tint">Select Portal Context</span>
+          <div class="grid grid-cols-2 gap-xs p-xs rounded-full sea-glass">
+            <button type="button" id="ctx-traveler" class="py-xs px-sm rounded-full bg-surface text-deep-ocean-teal transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Traveler (B2C)</span>
+            </button>
+            <button type="button" id="ctx-agent" class="py-xs px-sm rounded-full text-on-primary hover:bg-surface/10 transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">B2B Travel Agent</span>
+            </button>
+          </div>
+          <p id="ctx-note" data-design-text-token="body-sm" class="font-body text-body-sm text-surface-tint">Access instant bookings, vouchers, and PointPlus rewards.</p>
+        </div>
+      </aside>
+
+      <!-- RIGHT PANEL (55% -> 7 cols, Pure White) -->
+      <section class="lg:col-span-7 p-xl flex flex-col justify-between gap-lg">
+        <div class="flex flex-col gap-lg">
+
+          <!-- Smooth Tabs: Sign In / Create Account / Reset & Agent Setup -->
+          <div class="flex flex-wrap items-center gap-sm border-b border-ice-border pb-sm">
+            <button type="button" data-auth-tab="signin" class="auth-tab px-md py-xs rounded-full bg-deep-ocean-teal text-on-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Sign In</span>
+            </button>
+            <button type="button" data-auth-tab="register" class="auth-tab px-md py-xs rounded-full bg-canvas text-muted-slate hover:text-deep-slate">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Create Account</span>
+            </button>
+            <button type="button" data-auth-tab="reset" class="auth-tab px-md py-xs rounded-full bg-canvas text-muted-slate hover:text-deep-slate">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Reset / Agent Setup</span>
+            </button>
+          </div>
+
+          <!-- PANEL 1: SIGN IN (Password vs 6-Digit Email OTP) -->
+          <div id="tab-signin" class="flex flex-col gap-md">
+            <!-- Password vs OTP Toggle -->
+            <div class="inline-flex p-xs rounded-full bg-canvas border border-ice-border self-start">
+              <button type="button" id="mode-password" class="px-md py-xs rounded-full bg-surface text-deep-ocean-teal shadow-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Password Login</span>
+              </button>
+              <button type="button" id="mode-otp" class="px-md py-xs rounded-full text-muted-slate">
+                <span data-design-text-token="label-md" class="font-label text-label-md">6-Digit Email OTP</span>
+              </button>
+            </div>
+
+            <!-- Sub-form A: Password Login -->
+            <form id="form-password" class="flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="login-email" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Email Address</label>
+                <input id="login-email" type="email" value="thanawat.s@siamhorizon.co.th" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md focus:border-deep-ocean-teal focus:ring-deep-ocean-teal">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <label for="login-pass" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Password</label>
+                  <button type="button" id="go-reset-btn" class="text-deep-ocean-teal hover:underline">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Forgot Password?</span>
+                  </button>
+                </div>
+                <input id="login-pass" type="password" value="••••••••••••" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md focus:border-deep-ocean-teal focus:ring-deep-ocean-teal">
+              </div>
+              <a href="../customer-portal/CustomerPortal.html" id="signin-cta" class="w-full inline-flex items-center justify-center gap-xs py-md rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to Portal</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </form>
+
+            <!-- Sub-form B: 6-Digit Email OTP Login -->
+            <form id="form-otp" hidden class="flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="otp-email" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Email Address</label>
+                <div class="flex gap-sm">
+                  <input id="otp-email" type="email" value="thanawat.s@siamhorizon.co.th" class="flex-1 rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+                  <button type="button" id="send-otp-btn" class="px-md py-sm rounded-full bg-deep-ocean-teal text-on-primary hover:bg-midnight-lagoon shrink-0">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Send OTP</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Enter 6-Digit Code</span>
+                  <span id="otp-timer" data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate tabular-nums">Resend in 00:45</span>
+                </div>
+                <div class="grid grid-cols-6 gap-sm">
+                  <input type="text" maxlength="1" value="4" aria-label="OTP digit 1" class="text-center rounded-sm border-ice-border bg-canvas font-headline text-title-md text-deep-slate py-sm">
+                  <input type="text" maxlength="1" value="8" aria-label="OTP digit 2" class="text-center rounded-sm border-ice-border bg-canvas font-headline text-title-md text-deep-slate py-sm">
+                  <input type="text" maxlength="1" value="2" aria-label="OTP digit 3" class="text-center rounded-sm border-ice-border bg-canvas font-headline text-title-md text-deep-slate py-sm">
+                  <input type="text" maxlength="1" value="9" aria-label="OTP digit 4" class="text-center rounded-sm border-ice-border bg-canvas font-headline text-title-md text-deep-slate py-sm">
+                  <input type="text" maxlength="1" value="1" aria-label="OTP digit 5" class="text-center rounded-sm border-ice-border bg-canvas font-headline text-title-md text-deep-slate py-sm">
+                  <input type="text" maxlength="1" value="0" aria-label="OTP digit 6" class="text-center rounded-sm border-ice-border bg-canvas font-headline text-title-md text-deep-slate py-sm">
+                </div>
+              </div>
+
+              <a href="../customer-portal/CustomerPortal.html" class="w-full inline-flex items-center justify-center gap-xs py-md rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Verify &amp; Sign In</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </form>
+          </div>
+
+          <!-- PANEL 2: CREATE ACCOUNT (B2C) -->
+          <form id="tab-register" hidden class="flex flex-col gap-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="reg-first" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">First Name</label>
+                <input id="reg-first" type="text" placeholder="Priya" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="reg-last" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Last Name</label>
+                <input id="reg-last" type="text" placeholder="Srisai" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+              </div>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="reg-email" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Email Address</label>
+              <input id="reg-email" type="email" placeholder="priya@example.com" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="reg-phone" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Phone Number</label>
+              <div class="flex gap-xs">
+                <select aria-label="Country code" class="w-28 rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-sm">
+                  <option selected>+66 TH</option>
+                  <option>+1 US</option>
+                  <option>+44 UK</option>
+                  <option>+65 SG</option>
+                </select>
+                <input id="reg-phone" type="tel" placeholder="81 234 5678" class="flex-1 rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="reg-pass" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Password</label>
+                <input id="reg-pass" type="password" placeholder="Create password" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="reg-confirm" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Confirm Password</label>
+                <input id="reg-confirm" type="password" placeholder="Repeat password" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+              </div>
+            </div>
+            <a href="../customer-portal/CustomerPortal.html" class="w-full inline-flex items-center justify-center gap-xs py-md rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Create VacayyMode Account</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </form>
+
+          <!-- PANEL 3: RESET / AGENT INITIAL SETUP (/reset-password) -->
+          <form id="tab-reset" hidden class="flex flex-col gap-md">
+            <div class="p-md rounded-sm bg-surface-tint text-on-surface-tint">
+              <p data-design-text-token="body-md" class="font-body text-body-md">Set a new password for your VacayyMode account or activate your newly onboarded B2B Travel Agent credentials.</p>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="reset-new" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">New Password</label>
+              <input id="reset-new" type="password" placeholder="Minimum 10 characters" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="reset-confirm" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Confirm New Password</label>
+              <input id="reset-confirm" type="password" placeholder="Re-enter new password" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+            </div>
+            <a href="../agent-portal/B2BAgentPortal.html" class="w-full inline-flex items-center justify-center gap-xs py-md rounded-full bg-deep-ocean-teal text-on-primary hover:bg-midnight-lagoon transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Save Password &amp; Continue</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </form>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.auth-tab');
+      var panels = {
+        signin: document.getElementById('tab-signin'),
+        register: document.getElementById('tab-register'),
+        reset: document.getElementById('tab-reset')
+      };
+
+      function showTab(name) {
+        Object.keys(panels).forEach(function (k) {
+          panels[k].hidden = k !== name;
+        });
+        tabs.forEach(function (t) {
+          var active = t.getAttribute('data-auth-tab') === name;
+          t.className = active
+            ? 'auth-tab px-md py-xs rounded-full bg-deep-ocean-teal text-on-primary'
+            : 'auth-tab px-md py-xs rounded-full bg-canvas text-muted-slate hover:text-deep-slate';
+        });
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          showTab(t.getAttribute('data-auth-tab'));
+        });
+      });
+
+      document.getElementById('go-reset-btn').addEventListener('click', function () {
+        showTab('reset');
+      });
+
+      // Password vs OTP
+      var modePass = document.getElementById('mode-password');
+      var modeOtp = document.getElementById('mode-otp');
+      var formPass = document.getElementById('form-password');
+      var formOtp = document.getElementById('form-otp');
+
+      modePass.addEventListener('click', function () {
+        formPass.hidden = false;
+        formOtp.hidden = true;
+        modePass.className = 'px-md py-xs rounded-full bg-surface text-deep-ocean-teal shadow-sm';
+        modeOtp.className = 'px-md py-xs rounded-full text-muted-slate';
+      });
+
+      modeOtp.addEventListener('click', function () {
+        formPass.hidden = true;
+        formOtp.hidden = false;
+        modeOtp.className = 'px-md py-xs rounded-full bg-surface text-deep-ocean-teal shadow-sm';
+        modePass.className = 'px-md py-xs rounded-full text-muted-slate';
+      });
+
+      // Traveler vs B2B Agent context
+      var ctxTraveler = document.getElementById('ctx-traveler');
+      var ctxAgent = document.getElementById('ctx-agent');
+      var ctxNote = document.getElementById('ctx-note');
+      var signinCta = document.getElementById('signin-cta');
+
+      ctxTraveler.addEventListener('click', function () {
+        ctxTraveler.className = 'py-xs px-sm rounded-full bg-surface text-deep-ocean-teal transition-colors duration-state-change';
+        ctxAgent.className = 'py-xs px-sm rounded-full text-on-primary hover:bg-surface/10 transition-colors duration-state-change';
+        ctxNote.textContent = 'Access instant bookings, vouchers, and PointPlus rewards.';
+        signinCta.setAttribute('href', '../customer-portal/CustomerPortal.html');
+      });
+
+      ctxAgent.addEventListener('click', function () {
+        ctxAgent.className = 'py-xs px-sm rounded-full bg-surface text-deep-ocean-teal transition-colors duration-state-change';
+        ctxTraveler.className = 'py-xs px-sm rounded-full text-on-primary hover:bg-surface/10 transition-colors duration-state-change';
+        ctxNote.textContent = 'Manage net B2B rates, client quotations, credit wallet & statements.';
+        signinCta.setAttribute('href', '../agent-portal/B2BAgentPortal.html');
+      });
+    })();
+  </script>
+
+
+
+</body></html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Portal — My Bookings, Quotations &amp; Rewards — VacayyMode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'deep-slate': '#0F172A',
+        'muted-slate': '#475569',
+        'ice-border': '#E2E8F0',
+        'deep-ocean-teal': '#004668',
+        'midnight-lagoon': '#002E45',
+        'sunset-coral': '#FF5A36',
+        'sunset-coral-hover': '#E64825',
+        'warm-amber': '#F59E0B',
+        'emerald-green': '#10B981',
+        'crimson': '#DC2626',
+        'rose': '#EF4444',
+        'primary': '#004668',
+        'on-primary': '#FFFFFF',
+        'secondary': '#002E45',
+        'on-secondary': '#FFFFFF',
+        'surface-tint': '#E6F2FF',
+        'on-surface-tint': '#00344E',
+        'coral-tint': '#FFEDE9',
+        'on-coral-tint': '#8C1900',
+        'amber-tint': '#FFEEDE',
+        'on-amber-tint': '#653E00',
+        'emerald-tint': '#BEFFDB',
+        'on-emerald-tint': '#003824',
+        'crimson-tint': '#FFEDEA',
+        'on-crimson-tint': '#690005',
+        'outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&amp;family=Poppins:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .shadow-ocean {
+      box-shadow: 0 20px 50px -12px rgba(0, 70, 104, 0.12);
+    }
+    .portal-container {
+      max-width: 1280px;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-coral-tint selection:text-on-coral-tint">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- GLOBAL HEADER + SHARED PORTAL SUB-NAV -->
+    <header class="sticky top-0 z-40 w-full bg-deep-ocean-teal text-on-primary shadow-md">
+      <div class="w-full portal-container mx-auto px-lg py-sm flex items-center justify-between gap-md">
+        <a href="../storefront-home/VacayyModeHome.html" class="flex items-center gap-sm text-on-primary shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sunset-coral text-deep-slate">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flight_takeoff</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg tracking-tight">VacayyMode</span>
+        </a>
+
+        <div class="flex items-center gap-md">
+          <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md text-surface-tint">Thanawat Srisai • Traveler</span>
+          <a href="../auth-portal/VacayyModeAuth.html" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface text-deep-ocean-teal hover:bg-surface-tint">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Sign Out</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Shared Clean Top Portal Sub-Nav -->
+      <nav aria-label="Portal navigation" class="bg-surface border-b border-ice-border text-deep-slate">
+        <div class="w-full portal-container mx-auto px-lg flex flex-wrap items-center gap-lg">
+          <button type="button" data-portal-tab="bookings" class="portal-tab py-md border-b-2 border-deep-ocean-teal text-deep-ocean-teal">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Bookings</span>
+          </button>
+          <button type="button" data-portal-tab="quotations" class="portal-tab py-md border-b-2 border-transparent text-muted-slate hover:text-deep-slate">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Saved Quotations</span>
+          </button>
+          <button type="button" data-portal-tab="rewards" class="portal-tab py-md border-b-2 border-transparent text-muted-slate hover:text-deep-slate">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Loyalty Rewards</span>
+          </button>
+          <a href="../agent-portal/B2BAgentPortal.html" class="py-md border-b-2 border-transparent text-muted-slate hover:text-deep-ocean-teal">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">B2B Agent Portal →</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1 w-full portal-container mx-auto px-lg py-xl flex flex-col gap-xl">
+
+      <!-- SECTION 1: /my-bookings -->
+      <section id="panel-bookings" class="flex flex-col gap-lg">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-slate">My Bookings</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Manage upcoming stays, download unified vouchers, or request cancellations.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-xs">
+            <button type="button" class="px-md py-xs rounded-full bg-deep-ocean-teal text-on-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md">All</span>
+            </button>
+            <button type="button" class="px-md py-xs rounded-full bg-surface border border-ice-border text-deep-slate">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Confirmed</span>
+            </button>
+            <button type="button" class="px-md py-xs rounded-full bg-surface border border-ice-border text-deep-slate">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Pending</span>
+            </button>
+            <button type="button" class="px-md py-xs rounded-full bg-surface border border-ice-border text-deep-slate">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Cancelled</span>
+            </button>
+            <button type="button" class="px-md py-xs rounded-full bg-surface border border-ice-border text-deep-slate">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Refunded</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Booking Card 1 -->
+        <article class="bg-surface rounded-md border border-ice-border p-lg flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
+          <div class="flex items-start gap-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1iO7opXQKg5wMpkGww4mAzWLWlpMKtfKLUzfQXkxz3Qou5Hx4ZKBtSJDk99mNLDBRzaG2Fjtx1--XN3CMFO2WYirPNjYD6AIHnX7Jj2uXfx_zCapMVmfU8XyHRJCfyh-TeMynOZoI2-h46gApQVk8sUlqc4YXA7-7QFpMiEMR_7wCJupQK5wM_B2xKpG1MVZeX-w23kA2ET2i6oUcyHgUdIgoS0iOs4ibikz-SZ7v5BxqH1f-31QO79HczZDd" alt="Avani+ Riverside Bangkok" class="w-24 h-20 object-cover rounded-sm shrink-0">
+            <div class="flex flex-col gap-xs">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate tabular-nums">VM-2026-849201</span>
+                <span class="px-sm py-xs rounded-full bg-emerald-tint text-on-emerald-tint">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Confirmed</span>
+                </span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate">Avani+ Riverside Bangkok Hotel</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">14 Jan – 19 Jan 2026 (5 Nights) • Deluxe River View King (BB)</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-sm">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-slate tabular-nums">THB 24,100</span>
+            <div class="flex flex-wrap items-center gap-xs">
+              <a href="../booking-confirmation/UnifiedConfirmation.html" class="px-md py-xs rounded-full bg-deep-ocean-teal text-on-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">View Voucher &amp; Invoice</span>
+              </a>
+              <button type="button" class="open-cancel-btn px-md py-xs rounded-full border border-crimson text-crimson hover:bg-crimson-tint">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Cancel Booking</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Booking Card 2 -->
+        <article class="bg-surface rounded-md border border-ice-border p-lg flex flex-col lg:flex-row lg:items-center justify-between gap-lg">
+          <div class="flex items-start gap-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsu7tztiCLSVb-krgLKLtCiMVYXhbCTPpWHiF00J-_cCF_YXKNeUtQfmy0seVshTOfOMSXfVeNN8-4z5sbDhSWbCGG4y75mdS_zZd0VYThL21y_ZP-e4jVO-zduIBcDFrP4t4K9LT24NaAxqrJ70Whzhm3R8ybPgC_mG9_seeNmfhhTt93ADM6z58UDVWiv2A1L3GgDxrf9A11rOtJ-O8TNZO2nOm1bAoaahD-KYBtt-yax3AoED7DoQsQzg" alt="Phuket &amp; Phi Phi Escape" class="w-24 h-20 object-cover rounded-sm shrink-0">
+            <div class="flex flex-col gap-xs">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate tabular-nums">VM-2026-771044</span>
+                <span class="px-sm py-xs rounded-full bg-amber-tint text-on-amber-tint">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Pending</span>
+                </span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate">Phuket &amp; Phi Phi 4N/5D Escape</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">18 Feb – 22 Feb 2026 (4 Nights) • Luxury 5★ Tier • 2 Adults</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-sm">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-slate tabular-nums">THB 34,600</span>
+            <div class="flex flex-wrap items-center gap-xs">
+              <a href="../booking-confirmation/UnifiedConfirmation.html" class="px-md py-xs rounded-full bg-deep-ocean-teal text-on-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">View Voucher &amp; Invoice</span>
+              </a>
+              <button type="button" class="open-cancel-btn px-md py-xs rounded-full border border-crimson text-crimson hover:bg-crimson-tint">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Cancel Booking</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 2: /quotations -->
+      <section id="panel-quotations" hidden class="flex flex-col gap-lg">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-slate">Saved Hotel Quotations</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Review client proposals, resend PDFs, or convert an approved quote into a live booking.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          <article class="bg-surface rounded-md border border-ice-border p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate tabular-nums">QT-2026-309</span>
+              <span class="px-sm py-xs rounded-full bg-emerald-tint text-on-emerald-tint">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Sent</span>
+              </span>
+            </div>
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate">Avani+ Riverside Bangkok (2 Rooms)</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">14 Jan – 19 Jan 2026 • Recipient: client.vip@bangkokcorp.th</p>
+            </div>
+            <div class="pt-sm border-t border-ice-border flex flex-wrap items-center justify-between gap-sm">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-slate tabular-nums">THB 63,150</span>
+              <div class="flex items-center gap-xs">
+                <button type="button" class="px-md py-xs rounded-full border border-deep-ocean-teal text-deep-ocean-teal">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Resend Email</span>
+                </button>
+                <a href="../checkout/GuestB2BCheckout.html" class="px-md py-xs rounded-full bg-sunset-coral text-deep-slate">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Convert to Booking</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-surface rounded-md border border-ice-border p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate tabular-nums">QT-2026-294</span>
+              <span class="px-sm py-xs rounded-full bg-amber-tint text-on-amber-tint">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Draft</span>
+              </span>
+            </div>
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate">Amari Phuket Ocean Wing Suite</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">02 Feb – 06 Feb 2026 • Recipient: wedding.party@mail.com</p>
+            </div>
+            <div class="pt-sm border-t border-ice-border flex flex-wrap items-center justify-between gap-sm">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-slate tabular-nums">THB 48,900</span>
+              <div class="flex items-center gap-xs">
+                <button type="button" class="px-md py-xs rounded-full border border-deep-ocean-teal text-deep-ocean-teal">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Resend Email</span>
+                </button>
+                <a href="../checkout/GuestB2BCheckout.html" class="px-md py-xs rounded-full bg-sunset-coral text-deep-slate">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Convert to Booking</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 3: /rewards -->
+      <section id="panel-rewards" hidden class="flex flex-col gap-lg">
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-slate">Loyalty Points Dashboard</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Earn PointPlus rewards on every hotel and holiday package booking.</p>
+        </div>
+
+        <!-- Glowing Deep Ocean Teal VacayyMode Rewards Card -->
+        <div class="bg-gradient-to-br from-deep-ocean-teal to-midnight-lagoon text-on-primary rounded-lg p-xl shadow-ocean flex flex-col md:flex-row md:items-center justify-between gap-xl">
+          <div class="flex flex-col gap-sm">
+            <span class="self-start px-md py-xs rounded-full bg-amber-tint text-on-amber-tint">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">In-House • PointPlus Gold</span>
+            </span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-surface-tint">VacayyMode Rewards Card</h2>
+            <p data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-primary tabular-nums">14,850 pts</p>
+          </div>
+          <div class="bg-surface/10 border border-on-primary/20 rounded-md p-lg flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-surface-tint">THB Value Equivalent</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-coral-tint tabular-nums">THB 1,485</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-surface-tint">Redeemable directly at checkout</span>
+          </div>
+        </div>
+
+        <!-- Chronological Earn/Redeem Ledger -->
+        <div class="bg-surface rounded-md border border-ice-border overflow-hidden">
+          <div class="px-lg py-md bg-canvas border-b border-ice-border">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">Points Activity Ledger</h3>
+          </div>
+          <div class="divide-y divide-ice-border">
+            <div class="px-lg py-md flex items-center justify-between gap-md">
+              <div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-deep-slate">Avani+ Riverside Bangkok Booking (VM-2026-849201)</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">13 Dec 2026 • Earned</p>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-emerald-tint tabular-nums">+2,410 pts</span>
+            </div>
+            <div class="px-lg py-md flex items-center justify-between gap-md">
+              <div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-deep-slate">Checkout Redemption (VM-2026-849201)</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">13 Dec 2026 • Redeemed</p>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-crimson tabular-nums">-1,500 pts</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- CANCEL BOOKING CONFIRMATION MODAL -->
+  <div id="cancel-modal" hidden class="fixed inset-0 z-50 bg-midnight-lagoon/65 flex items-center justify-center p-lg">
+    <div class="bg-surface rounded-md border border-ice-border max-w-md w-full p-xl shadow-ocean flex flex-col gap-md">
+      <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-slate">Cancel Booking?</h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">This booking qualifies for Free Cancellation. A full refund will be issued to your original payment method within 3–5 business days.</p>
+      <div class="flex items-center justify-end gap-sm pt-sm">
+        <button type="button" id="close-cancel-btn" class="px-md py-sm rounded-full border border-ice-border text-deep-slate">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Keep Booking</span>
+        </button>
+        <button type="button" id="confirm-cancel-btn" class="px-md py-sm rounded-full bg-crimson text-on-primary">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Confirm Cancellation</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.portal-tab');
+      var panels = {
+        bookings: document.getElementById('panel-bookings'),
+        quotations: document.getElementById('panel-quotations'),
+        rewards: document.getElementById('panel-rewards')
+      };
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-portal-tab');
+          Object.keys(panels).forEach(function (k) {
+            panels[k].hidden = k !== key;
+          });
+          tabs.forEach(function (t) {
+            var active = t.getAttribute('data-portal-tab') === key;
+            t.className = active
+              ? 'portal-tab py-md border-b-2 border-deep-ocean-teal text-deep-ocean-teal'
+              : 'portal-tab py-md border-b-2 border-transparent text-muted-slate hover:text-deep-slate';
+          });
+        });
+      });
+
+      var cancelModal = document.getElementById('cancel-modal');
+      document.querySelectorAll('.open-cancel-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { cancelModal.hidden = false; });
+      });
+      document.getElementById('close-cancel-btn').addEventListener('click', function () { cancelModal.hidden = true; });
+      document.getElementById('confirm-cancel-btn').addEventListener('click', function () { cancelModal.hidden = true; });
+    })();
+  </script>
+
+
+
+</body></html>

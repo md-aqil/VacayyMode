@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2B Agent Portal — Statements &amp; Manual Booking — VacayyMode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'deep-slate': '#0F172A',
+        'muted-slate': '#475569',
+        'ice-border': '#E2E8F0',
+        'deep-ocean-teal': '#004668',
+        'midnight-lagoon': '#002E45',
+        'sunset-coral': '#FF5A36',
+        'sunset-coral-hover': '#E64825',
+        'warm-amber': '#F59E0B',
+        'emerald-green': '#10B981',
+        'crimson': '#DC2626',
+        'rose': '#EF4444',
+        'primary': '#004668',
+        'on-primary': '#FFFFFF',
+        'secondary': '#002E45',
+        'on-secondary': '#FFFFFF',
+        'surface-tint': '#E6F2FF',
+        'on-surface-tint': '#00344E',
+        'coral-tint': '#FFEDE9',
+        'on-coral-tint': '#8C1900',
+        'amber-tint': '#FFEEDE',
+        'on-amber-tint': '#653E00',
+        'emerald-tint': '#BEFFDB',
+        'on-emerald-tint': '#003824',
+        'crimson-tint': '#FFEDEA',
+        'on-crimson-tint': '#690005',
+        'outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&amp;family=Poppins:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .shadow-ocean {
+      box-shadow: 0 20px 50px -12px rgba(0, 70, 104, 0.12);
+    }
+    .portal-container {
+      max-width: 1280px;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-coral-tint selection:text-on-coral-tint">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- GLOBAL HEADER + SHARED PORTAL SUB-NAV -->
+    <header class="sticky top-0 z-40 w-full bg-deep-ocean-teal text-on-primary shadow-md">
+      <div class="w-full portal-container mx-auto px-lg py-sm flex items-center justify-between gap-md">
+        <a href="../storefront-home/VacayyModeHome.html" class="flex items-center gap-sm text-on-primary shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sunset-coral text-deep-slate">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flight_takeoff</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg tracking-tight">VacayyMode</span>
+        </a>
+
+        <div class="flex items-center gap-md">
+          <span class="hidden sm:inline-flex items-center gap-xs px-md py-xs rounded-full bg-emerald-tint text-on-emerald-tint">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified B2B Partner</span>
+          </span>
+          <a href="../auth-portal/VacayyModeAuth.html" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface text-deep-ocean-teal hover:bg-surface-tint">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Sign Out</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Shared Clean Top Portal Sub-Nav -->
+      <nav aria-label="Portal navigation" class="bg-surface border-b border-ice-border text-deep-slate">
+        <div class="w-full portal-container mx-auto px-lg flex flex-wrap items-center gap-lg">
+          <a href="../customer-portal/CustomerPortal.html" class="py-md border-b-2 border-transparent text-muted-slate hover:text-deep-ocean-teal">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">← Customer Portal</span>
+          </a>
+          <button type="button" data-agent-tab="statements" class="agent-tab py-md border-b-2 border-deep-ocean-teal text-deep-ocean-teal">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Agent Statements</span>
+          </button>
+          <button type="button" data-agent-tab="manual" class="agent-tab py-md border-b-2 border-transparent text-muted-slate hover:text-deep-slate">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Manual Booking</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1 w-full portal-container mx-auto px-lg py-xl flex flex-col gap-2xl">
+
+      <!-- SECTION 1: /agent/statements -->
+      <section id="panel-statements" class="flex flex-col gap-lg">
+
+        <!-- Agency Profile Summary + Credit Gauge -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+          <div class="lg:col-span-5 bg-surface rounded-md border border-ice-border p-lg flex flex-col justify-between gap-md">
+            <div class="flex items-start justify-between gap-sm">
+              <div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">AGENCY PROFILE</p>
+                <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-slate">Siam Horizon Travels Co., Ltd.</h1>
+              </div>
+              <span class="px-sm py-xs rounded-full bg-emerald-tint text-on-emerald-tint">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="px-md py-xs rounded-full bg-surface-tint text-on-surface-tint">
+                <span data-design-text-token="label-md" class="font-label text-label-md">TAT License #11/09482</span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Bangkok, Thailand</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-surface rounded-md border border-ice-border p-lg flex flex-col justify-between gap-md">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Credit Limit</p>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-slate tabular-nums">THB 250,000</p>
+              </div>
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Used Balance</p>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-slate tabular-nums">THB 42,500</p>
+              </div>
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Available Credit</p>
+                <p data-design-text-token="title-lg" class="font-headline text-title-lg text-on-emerald-tint tabular-nums">THB 207,500</p>
+              </div>
+            </div>
+            <div class="w-full h-3 rounded-full bg-canvas overflow-hidden border border-ice-border">
+              <div class="h-full bg-deep-ocean-teal rounded-full w-1/5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statement Controls & Table -->
+        <div class="bg-surface rounded-md border border-ice-border overflow-hidden">
+          <div class="p-lg border-b border-ice-border flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate">Credit Wallet Statement</h2>
+              <select aria-label="Filter month" class="rounded-full border-ice-border bg-canvas text-deep-slate font-label text-label-md py-xs px-md">
+                <option selected>December 2026</option>
+                <option>November 2026</option>
+                <option>October 2026</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-sm">
+              <button type="button" class="px-md py-xs rounded-full border border-deep-ocean-teal text-deep-ocean-teal">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Export Statement CSV</span>
+              </button>
+              <button type="button" class="px-md py-xs rounded-full bg-deep-ocean-teal text-on-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Export Statement PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-canvas border-b border-ice-border">
+                  <th class="px-lg py-sm font-label text-label-md text-muted-slate">Date</th>
+                  <th class="px-lg py-sm font-label text-label-md text-muted-slate">Reference</th>
+                  <th class="px-lg py-sm font-label text-label-md text-muted-slate">Debit</th>
+                  <th class="px-lg py-sm font-label text-label-md text-muted-slate">Credit</th>
+                  <th class="px-lg py-sm font-label text-label-md text-muted-slate text-right">Running Balance</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-ice-border">
+                <tr>
+                  <td class="px-lg py-md font-body text-body-md text-deep-slate">13 Dec 2026</td>
+                  <td class="px-lg py-md font-body text-body-md text-deep-slate">VM-2026-849201 • Avani+ Riverside</td>
+                  <td class="px-lg py-md font-body text-body-md text-crimson tabular-nums">THB 24,100</td>
+                  <td class="px-lg py-md font-body text-body-md text-muted-slate tabular-nums">—</td>
+                  <td class="px-lg py-md font-headline text-label-lg text-deep-slate text-right tabular-nums">THB 207,500</td>
+                </tr>
+                <tr>
+                  <td class="px-lg py-md font-body text-body-md text-deep-slate">05 Dec 2026</td>
+                  <td class="px-lg py-md font-body text-body-md text-deep-slate">Wallet Top-Up (SCB Wire)</td>
+                  <td class="px-lg py-md font-body text-body-md text-muted-slate tabular-nums">—</td>
+                  <td class="px-lg py-md font-body text-body-md text-on-emerald-tint tabular-nums">THB 100,000</td>
+                  <td class="px-lg py-md font-headline text-label-lg text-deep-slate text-right tabular-nums">THB 231,600</td>
+                </tr>
+                <tr>
+                  <td class="px-lg py-md font-body text-body-md text-deep-slate">02 Dec 2026</td>
+                  <td class="px-lg py-md font-body text-body-md text-deep-slate">VM-2026-811402 • Amari Phuket</td>
+                  <td class="px-lg py-md font-body text-body-md text-crimson tabular-nums">THB 18,400</td>
+                  <td class="px-lg py-md font-body text-body-md text-muted-slate tabular-nums">—</td>
+                  <td class="px-lg py-md font-headline text-label-lg text-deep-slate text-right tabular-nums">THB 131,600</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SECTION 2: /agent/manual-booking -->
+      <section id="panel-manual" class="bg-surface rounded-md border border-ice-border p-xl flex flex-col gap-lg">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-slate">Manual B2B Booking Creation</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Create an instant offline/contracted booking with live net cost, agency markup, and unified voucher generation.</p>
+        </div>
+
+        <form class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          <div class="flex flex-col gap-xs">
+            <label for="mb-agency" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Agency (Pre-Locked)</label>
+            <input id="mb-agency" type="text" value="Siam Horizon Travels Co., Ltd." readonly class="w-full rounded-sm border-ice-border bg-canvas text-muted-slate font-body text-body-md py-sm px-md">
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="mb-type" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Booking Type</label>
+            <select id="mb-type" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+              <option value="hotel" selected>Hotel</option>
+              <option value="package">Holiday Package</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="mb-guest" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Lead Guest Name</label>
+            <input id="mb-guest" type="text" value="Ms. Elena Rostova" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="mb-dates" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Stay Dates</label>
+            <input id="mb-dates" type="text" value="20 Jan – 25 Jan 2026 (5 Nights)" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+          </div>
+
+          <!-- Cost / Markup / Total Live Calculator -->
+          <div class="md:col-span-2 p-lg rounded-sm bg-canvas border border-ice-border grid grid-cols-1 sm:grid-cols-3 gap-md items-end">
+            <div class="flex flex-col gap-xs">
+              <label for="mb-cost" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Net Cost (THB)</label>
+              <input id="mb-cost" type="number" value="28000" class="w-full rounded-sm border-ice-border bg-surface text-deep-slate font-body text-body-md py-sm px-md tabular-nums">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="mb-markup" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Agency Markup (THB)</label>
+              <input id="mb-markup" type="number" value="3500" class="w-full rounded-sm border-ice-border bg-surface text-deep-slate font-body text-body-md py-sm px-md tabular-nums">
+            </div>
+            <div class="p-sm rounded-sm bg-surface-tint text-on-surface-tint flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Total Client Fare</span>
+              <span id="mb-total" data-design-text-token="title-lg" class="font-headline text-title-lg tabular-nums">THB 31,500</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-2 flex justify-end">
+            <a href="../booking-confirmation/UnifiedConfirmation.html" class="inline-flex items-center gap-xs px-xl py-md rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Submit &amp; Generate Voucher + Invoice</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var costInput = document.getElementById('mb-cost');
+      var markupInput = document.getElementById('mb-markup');
+      var totalEl = document.getElementById('mb-total');
+
+      function updateManualTotal() {
+        var c = parseInt(costInput.value || '0', 10);
+        var m = parseInt(markupInput.value || '0', 10);
+        totalEl.textContent = 'THB ' + (c + m).toLocaleString('en-US');
+      }
+
+      costInput.addEventListener('input', updateManualTotal);
+      markupInput.addEventListener('input', updateManualTotal);
+    })();
+  </script>
+
+
+
+</body></html>

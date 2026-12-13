@@ -1,0 +1,31 @@
+:root {
+  /* Responsive horizontal gutters */
+  --vm-gutter-xs: 1.5rem;   /* 24px mobile */
+  --vm-gutter-sm: 2.5rem;   /* 40px sm */
+  --vm-gutter-lg: 4rem;     /* 64px lg */
+  --vm-gutter-xl: 5.5rem;   /* 88px xl */
+
+  /* Container max widths */
+  --vm-container-editorial: 1440px;
+  --vm-container-checkout: 1320px;
+  --vm-container-portal: 1360px;
+
+  /* Core palette */
+  --vm-canvas: #F8FAFC;
+  --vm-surface: #FFFFFF;
+  --vm-deep-slate: #0F172A;
+  --vm-muted-slate: #475569;
+  --vm-ice-border: #E2E8F0;
+  --vm-teal: #004668;
+  --vm-lagoon: #002E45;
+  --vm-coral: #FF5A36;
+  --vm-coral-hover: #E64825;
+
+  /* Glass & elevation */
+  --vm-glass-bg: rgba(255, 255, 255, 0.16);
+  --vm-glass-border: rgba(255, 255, 255, 0.28);
+  --vm-glass-dark-bg: rgba(0, 46, 69, 0.56);
+  --vm-glass-dark-border: rgba(255, 255, 255, 0.22);
+  --vm-shadow-ocean: 0 20px 50px -12px rgba(0, 70, 104, 0.14);
+  --vm-shadow-ocean-lg: 0 28px 60px -14px rgba(0, 46, 69, 0.22);
+}

@@ -1,0 +1,508 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Checkout — VacayyMode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'deep-slate': '#0F172A',
+        'muted-slate': '#475569',
+        'ice-border': '#E2E8F0',
+        'deep-ocean-teal': '#004668',
+        'midnight-lagoon': '#002E45',
+        'sunset-coral': '#FF5A36',
+        'sunset-coral-hover': '#E64825',
+        'warm-amber': '#F59E0B',
+        'emerald-green': '#10B981',
+        'crimson': '#DC2626',
+        'rose': '#EF4444',
+        'primary': '#004668',
+        'on-primary': '#FFFFFF',
+        'secondary': '#002E45',
+        'on-secondary': '#FFFFFF',
+        'surface-tint': '#E6F2FF',
+        'on-surface-tint': '#00344E',
+        'coral-tint': '#FFEDE9',
+        'on-coral-tint': '#8C1900',
+        'amber-tint': '#FFEEDE',
+        'on-amber-tint': '#653E00',
+        'emerald-tint': '#BEFFDB',
+        'on-emerald-tint': '#003824',
+        'crimson-tint': '#FFEDEA',
+        'on-crimson-tint': '#690005',
+        'outline': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '80px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&amp;family=Poppins:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .shadow-ocean {
+      box-shadow: 0 20px 50px -12px rgba(0, 70, 104, 0.12);
+    }
+    .checkout-container {
+      max-width: 1280px;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body antialiased selection:bg-coral-tint selection:text-on-coral-tint">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. MINIMAL SECURE HEADER + 3-STEP HORIZONTAL STEPPER -->
+    <header class="sticky top-0 z-40 w-full bg-surface border-b border-ice-border shadow-sm">
+      <div class="w-full checkout-container mx-auto px-lg py-sm flex flex-wrap items-center justify-between gap-md">
+        <a href="../storefront-home/VacayyModeHome.html" class="flex items-center gap-sm text-deep-ocean-teal shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sunset-coral text-deep-slate">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flight_takeoff</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg tracking-tight text-deep-slate">VacayyMode</span>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-amber-tint text-on-amber-tint">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">timer</span>
+            <span id="checkout-timer" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Session Expires in 18:40</span>
+          </span>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-emerald-tint text-on-emerald-tint">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">256-Bit SSL Encrypted</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 3-Step Horizontal Stepper -->
+      <div class="bg-canvas border-t border-ice-border">
+        <div class="w-full checkout-container mx-auto px-lg py-sm flex flex-wrap items-center justify-center gap-md md:gap-xl">
+          <div class="flex items-center gap-xs text-emerald-green">
+            <span class="w-6 h-6 rounded-full bg-emerald-tint text-on-emerald-tint flex items-center justify-center">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">1. Room/Package Selected</span>
+          </div>
+          <span class="hidden sm:inline text-muted-slate" aria-hidden="true">→</span>
+          <div class="flex items-center gap-xs">
+            <span class="w-6 h-6 rounded-full bg-deep-ocean-teal text-on-primary flex items-center justify-center font-label text-label-sm">2</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-ocean-teal">2. Guest &amp; Payment Details</span>
+          </div>
+          <span class="hidden sm:inline text-muted-slate" aria-hidden="true">→</span>
+          <div class="flex items-center gap-xs text-muted-slate">
+            <span class="w-6 h-6 rounded-full bg-surface border border-ice-border text-muted-slate flex items-center justify-center font-label text-label-sm">3</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-muted-slate">3. Instant Voucher &amp; Invoice</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CHECKOUT WORKSPACE (1280px) -->
+    <main class="flex-1 w-full checkout-container mx-auto px-lg py-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+      <!-- LEFT COLUMN (65% -> 8 cols) -->
+      <div class="lg:col-span-8 flex flex-col gap-lg">
+
+        <!-- Compact Booking Summary Banner -->
+        <section class="bg-surface rounded-md border border-ice-border p-md flex flex-col sm:flex-row items-start sm:items-center gap-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAqXb8yqP-r-_E6c88sL1VVv0OX6relpCdEZcaZ_Jbbsfv48y7s0N5Bdwwi9LA8qbtSjsxmYXfqWYvZltPDH-JdK1eJWQ1RTVMxCSOtDnYW1ALIIC7V7LKJz4yV9uUqlZiXQW2o4QjNGWvy2QLOrtgB66NWLQqdGFcb-XJfcp7beXVumms3QxcyKvniaBX8DIHG9UFMjffgkgv5f9jL3wH_ELTIaWGO-qGFSFxcMGue-G414I--3LiRybg" alt="Deluxe River View King" class="w-full sm:w-28 h-24 object-cover rounded-sm shrink-0">
+          <div class="flex-1 flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center justify-between gap-xs">
+              <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate">Avani+ Riverside Bangkok</h1>
+              <span class="px-sm py-xs rounded-full bg-emerald-tint text-on-emerald-tint">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Free Cancellation before 12 Jan</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Deluxe River View King • Bed &amp; Breakfast (BB)</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-deep-ocean-teal">14 Jan – 19 Jan 2026 (5 Nights) • 1 Room, 2 Adults</p>
+          </div>
+        </section>
+
+        <!-- Lead Contact Details Card -->
+        <section class="bg-surface rounded-md border border-ice-border p-lg flex flex-col gap-md">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate">Lead Contact Details</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Your instant voucher and official tax invoice will be sent here.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="lead-email" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Email Address *</label>
+              <input id="lead-email" type="email" value="thanawat.s@siamhorizon.co.th" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md focus:border-deep-ocean-teal focus:ring-deep-ocean-teal">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="lead-phone" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Mobile Number *</label>
+              <div class="flex gap-xs">
+                <select aria-label="Country code" class="w-28 rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-sm focus:border-deep-ocean-teal focus:ring-deep-ocean-teal">
+                  <option value="+66" selected>+66 TH</option>
+                  <option value="+1">+1 US</option>
+                  <option value="+44">+44 UK</option>
+                  <option value="+65">+65 SG</option>
+                  <option value="+61">+61 AU</option>
+                </select>
+                <input id="lead-phone" type="tel" value="81 234 5678" class="flex-1 rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md focus:border-deep-ocean-teal focus:ring-deep-ocean-teal">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Per-Room Traveler Details Cards -->
+        <section class="bg-surface rounded-md border border-ice-border p-lg flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate">Traveler Details — Room 1</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Must match passport or government ID at check-in.</p>
+            </div>
+            <label class="inline-flex items-center gap-xs cursor-pointer">
+              <input id="autofill-lead" type="checkbox" checked class="rounded-sm border-ice-border text-deep-ocean-teal focus:ring-deep-ocean-teal">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-ocean-teal">Same as Lead Contact</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-md">
+            <div class="sm:col-span-3 flex flex-col gap-xs">
+              <label for="guest-title" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Title</label>
+              <select id="guest-title" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md focus:border-deep-ocean-teal focus:ring-deep-ocean-teal">
+                <option value="Mr" selected>Mr</option>
+                <option value="Ms">Ms</option>
+                <option value="Mrs">Mrs</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4 flex flex-col gap-xs">
+              <label for="guest-first" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">First Name *</label>
+              <input id="guest-first" type="text" value="Thanawat" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md focus:border-deep-ocean-teal focus:ring-deep-ocean-teal">
+            </div>
+            <div class="sm:col-span-5 flex flex-col gap-xs">
+              <label for="guest-last" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Last Name *</label>
+              <input id="guest-last" type="text" value="Srisai" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md focus:border-deep-ocean-teal focus:ring-deep-ocean-teal">
+            </div>
+          </div>
+
+          <div class="pt-sm border-t border-ice-border flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Need to add a second room to this booking?</span>
+            <button type="button" id="toggle-room2-btn" class="text-deep-ocean-teal hover:underline">
+              <span data-design-text-token="label-md" class="font-label text-label-md">+ Add Room 2 Guest</span>
+            </button>
+          </div>
+
+          <div id="room2-block" hidden class="pt-md border-t border-ice-border grid grid-cols-1 sm:grid-cols-12 gap-md">
+            <div class="sm:col-span-12">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">Room 2 Lead Guest</h3>
+            </div>
+            <div class="sm:col-span-3 flex flex-col gap-xs">
+              <label for="guest2-title" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Title</label>
+              <select id="guest2-title" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+                <option value="Ms" selected>Ms</option>
+                <option value="Mr">Mr</option>
+                <option value="Mrs">Mrs</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4 flex flex-col gap-xs">
+              <label for="guest2-first" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">First Name *</label>
+              <input id="guest2-first" type="text" placeholder="Priya" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+            </div>
+            <div class="sm:col-span-5 flex flex-col gap-xs">
+              <label for="guest2-last" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Last Name *</label>
+              <input id="guest2-last" type="text" placeholder="Srisai" class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md">
+            </div>
+          </div>
+        </section>
+
+        <!-- Special Requests Card -->
+        <section class="bg-surface rounded-md border border-ice-border p-lg flex flex-col gap-md">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate">Special Requests</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Subject to availability at check-in; we forward all notes directly to the resort.</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm">
+            <label class="flex items-center gap-xs p-sm rounded-sm border border-ice-border bg-canvas cursor-pointer">
+              <input type="checkbox" class="rounded-sm border-ice-border text-deep-ocean-teal focus:ring-deep-ocean-teal">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Early Check-in</span>
+            </label>
+            <label class="flex items-center gap-xs p-sm rounded-sm border border-ice-border bg-canvas cursor-pointer">
+              <input type="checkbox" checked class="rounded-sm border-ice-border text-deep-ocean-teal focus:ring-deep-ocean-teal">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">High Floor</span>
+            </label>
+            <label class="flex items-center gap-xs p-sm rounded-sm border border-ice-border bg-canvas cursor-pointer">
+              <input type="checkbox" checked class="rounded-sm border-ice-border text-deep-ocean-teal focus:ring-deep-ocean-teal">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Honeymoon Setup</span>
+            </label>
+            <label class="flex items-center gap-xs p-sm rounded-sm border border-ice-border bg-canvas cursor-pointer">
+              <input type="checkbox" class="rounded-sm border-ice-border text-deep-ocean-teal focus:ring-deep-ocean-teal">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Airport Transfer</span>
+            </label>
+          </div>
+          <textarea rows="2" placeholder="Add flight arrival time or dietary notes..." class="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md focus:border-deep-ocean-teal focus:ring-deep-ocean-teal"></textarea>
+        </section>
+
+        <!-- Payment Method Selector Card -->
+        <section class="bg-surface rounded-md border border-ice-border p-lg flex flex-col gap-md">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate">Payment Method</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+            <button type="button" id="pay-tab-card" class="flex items-center justify-between p-md rounded-sm border-2 border-deep-ocean-teal bg-surface-tint/40 text-left">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-deep-ocean-teal" aria-hidden="true">credit_card</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-slate">Pay with Card (Stripe)</span>
+              </div>
+            </button>
+
+            <button type="button" id="pay-tab-wallet" class="flex items-center justify-between p-md rounded-sm border border-ice-border bg-surface text-left">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-deep-ocean-teal" aria-hidden="true">account_balance_wallet</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-slate">Agent Credit Wallet</span>
+              </div>
+              <span class="px-sm py-xs rounded-full bg-surface-tint text-on-surface-tint">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">B2B Agent Wallet</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Stripe Card UI -->
+          <div id="panel-card" class="p-md rounded-sm bg-canvas border border-ice-border flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted-slate">Accepted Cards</span>
+              <div class="flex items-center gap-xs">
+                <span class="px-sm py-xs rounded-sm bg-surface border border-ice-border font-label text-label-sm text-deep-slate">VISA</span>
+                <span class="px-sm py-xs rounded-sm bg-surface border border-ice-border font-label text-label-sm text-deep-slate">MASTERCARD</span>
+                <span class="px-sm py-xs rounded-sm bg-surface border border-ice-border font-label text-label-sm text-deep-slate">AMEX</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="card-num" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Card Number</label>
+              <input id="card-num" type="text" value="4242 •••• •••• 4242" class="w-full rounded-sm border-ice-border bg-surface text-deep-slate font-body text-body-md py-sm px-md tabular-nums">
+            </div>
+            <div class="grid grid-cols-3 gap-sm">
+              <div class="flex flex-col gap-xs">
+                <label for="card-exp" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Expiry</label>
+                <input id="card-exp" type="text" value="09 / 29" class="w-full rounded-sm border-ice-border bg-surface text-deep-slate font-body text-body-md py-sm px-md tabular-nums">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="card-cvc" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">CVC</label>
+                <input id="card-cvc" type="text" value="842" class="w-full rounded-sm border-ice-border bg-surface text-deep-slate font-body text-body-md py-sm px-md tabular-nums">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="card-country" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Billing Country</label>
+                <select id="card-country" class="w-full rounded-sm border-ice-border bg-surface text-deep-slate font-body text-body-md py-sm px-sm">
+                  <option selected>Thailand</option>
+                  <option>Singapore</option>
+                  <option>United Kingdom</option>
+                  <option>United States</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: B2B Agent Credit Wallet -->
+          <div id="panel-wallet" hidden class="p-md rounded-sm bg-canvas border border-ice-border flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Credit Limit</span>
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-deep-slate tabular-nums">THB 250,000</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Current Used Balance</span>
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-deep-slate tabular-nums">THB 42,500</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Available Credit</span>
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg text-emerald-green tabular-nums">THB 207,500</span>
+            </div>
+            <div class="pt-sm mt-xs border-t border-ice-border flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-ocean-teal">Post-Booking Available Credit</span>
+              <span id="post-wallet-balance" data-design-text-token="title-md" class="font-headline text-title-md text-deep-ocean-teal tabular-nums">THB 183,250</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Terms & Final CTA -->
+        <div class="flex flex-col gap-md">
+          <label class="flex items-start gap-sm cursor-pointer">
+            <input type="checkbox" checked class="mt-xs rounded-sm border-ice-border text-deep-ocean-teal focus:ring-deep-ocean-teal">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">
+              I accept the VacayyMode <a href="#terms" class="text-deep-ocean-teal underline">Terms &amp; Conditions</a> and the property’s Free Cancellation policy prior to 12 Jan 2026.
+            </span>
+          </label>
+
+          <a href="../booking-confirmation/UnifiedConfirmation.html" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change shadow-ocean">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Pay &amp; Confirm Booking</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- RIGHT STICKY PRICE BREAKUP SIDEBAR (35% -> 4 cols) -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-28 bg-surface rounded-md border border-ice-border shadow-ocean p-lg flex flex-col gap-md">
+        <div class="pb-md border-b border-ice-border">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-slate">Price Summary</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Avani+ Riverside Bangkok • 5 Nights • 2 Adults</p>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Base Room Fare (5 Nights)</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-deep-slate tabular-nums">THB 21,500</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Taxes &amp; Service Fees</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-deep-slate tabular-nums">THB 2,750</span>
+          </div>
+
+          <!-- Loyalty Points Redemption Toggle -->
+          <div class="p-sm rounded-sm bg-surface-tint/50 border border-ice-border flex items-center justify-between gap-sm">
+            <label for="loyalty-toggle" class="flex items-center gap-xs cursor-pointer">
+              <input id="loyalty-toggle" type="checkbox" class="rounded-sm border-ice-border text-deep-ocean-teal focus:ring-deep-ocean-teal">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Use 1,500 pts (-THB 150)</span>
+            </label>
+          </div>
+
+          <div id="loyalty-row" hidden class="flex items-center justify-between text-emerald-green">
+            <span data-design-text-token="body-md" class="font-body text-body-md">Loyalty Points Discount</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">-THB 150</span>
+          </div>
+        </div>
+
+        <div class="pt-md border-t border-ice-border flex flex-col gap-xs">
+          <div class="flex items-baseline justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">Total Payable</span>
+            <span id="checkout-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-slate tabular-nums">THB 24,250</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-slate">Settled in THB • Includes all local VAT &amp; hotel charges</p>
+        </div>
+
+        <div class="p-sm rounded-sm bg-emerald-tint/60 text-on-emerald-tint flex items-center gap-xs">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">bolt</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Instant Confirmation &amp; Voucher</span>
+        </div>
+      </aside>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      // Toggle Room 2
+      var room2Btn = document.getElementById('toggle-room2-btn');
+      var room2Block = document.getElementById('room2-block');
+      room2Btn.addEventListener('click', function () {
+        room2Block.hidden = !room2Block.hidden;
+      });
+
+      // Payment tabs
+      var tabCard = document.getElementById('pay-tab-card');
+      var tabWallet = document.getElementById('pay-tab-wallet');
+      var panelCard = document.getElementById('panel-card');
+      var panelWallet = document.getElementById('panel-wallet');
+
+      tabCard.addEventListener('click', function () {
+        panelCard.hidden = false;
+        panelWallet.hidden = true;
+        tabCard.className = 'flex items-center justify-between p-md rounded-sm border-2 border-deep-ocean-teal bg-surface-tint/40 text-left';
+        tabWallet.className = 'flex items-center justify-between p-md rounded-sm border border-ice-border bg-surface text-left';
+      });
+
+      tabWallet.addEventListener('click', function () {
+        panelCard.hidden = true;
+        panelWallet.hidden = false;
+        tabWallet.className = 'flex items-center justify-between p-md rounded-sm border-2 border-deep-ocean-teal bg-surface-tint/40 text-left';
+        tabCard.className = 'flex items-center justify-between p-md rounded-sm border border-ice-border bg-surface text-left';
+      });
+
+      // Loyalty toggle
+      var loyaltyToggle = document.getElementById('loyalty-toggle');
+      var loyaltyRow = document.getElementById('loyalty-row');
+      var totalEl = document.getElementById('checkout-total');
+      var walletPost = document.getElementById('post-wallet-balance');
+
+      loyaltyToggle.addEventListener('change', function () {
+        var used = loyaltyToggle.checked;
+        loyaltyRow.hidden = !used;
+        var payable = used ? 24100 : 24250;
+        totalEl.textContent = 'THB ' + payable.toLocaleString('en-US');
+        walletPost.textContent = 'THB ' + (207500 - payable).toLocaleString('en-US');
+      });
+    })();
+  </script>
+
+
+
+</body></html>
