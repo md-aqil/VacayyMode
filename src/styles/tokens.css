@@ -28,4 +28,10 @@
   --vm-glass-dark-border: rgba(255, 255, 255, 0.22);
   --vm-shadow-ocean: 0 20px 50px -12px rgba(0, 70, 104, 0.14);
   --vm-shadow-ocean-lg: 0 28px 60px -14px rgba(0, 46, 69, 0.22);
+
+  /* Typography families */
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Dancing Script", cursive;
+  --font-poppins: "Poppins", system-ui, sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
 }
