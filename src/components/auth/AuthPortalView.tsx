@@ -1,23 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import React, { Suspense, useEffect, useState } from "react";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
+import { StatePanel } from "@/components/ui";
 import { HERO_IMAGES } from "@/lib/mock-data";
 
-export function AuthPortalView({
+function AuthPortalContent({
   initialTab = "signin",
 }: {
   initialTab?: "signin" | "register" | "reset";
 }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { loginAs } = useStorefront();
+
+  const isResetExpired = searchParams.get("expired") === "1";
+  const isAgentPending = searchParams.get("agent_pending") === "1";
 
   const [portalContext, setPortalContext] = useState<"traveler" | "agent">("traveler");
   const [authTab, setAuthTab] = useState<"signin" | "register" | "reset">(initialTab);
   const [signinMode, setSigninMode] = useState<"password" | "otp">("password");
+  const [resetRequested, setResetRequested] = useState(false);
 
   const [email, setEmail] = useState("thanawat.s@siamhorizon.co.th");
   const [regFirst, setRegFirst] = useState("");
@@ -431,50 +437,87 @@ export function AuthPortalView({
             )}
 
             {authTab === "reset" && (
-              <form onSubmit={handleReset} className="flex flex-col gap-md">
-                <div className="p-md rounded-sm bg-surface-tint text-on-surface-tint">
-                  <p className="font-body text-body-md">
-                    Set a new password for your VacayyMode account or activate your newly onboarded B2B Travel Agent credentials.
-                  </p>
-                </div>
-                <div className="flex flex-col gap-xs">
-                  <label htmlFor="reset-new" className="font-label text-label-md text-deep-slate">
-                    New Password
-                  </label>
-                  <input
-                    id="reset-new"
-                    type="password"
-                    required
-                    placeholder="Minimum 10 characters"
-                    className="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md"
-                  />
-                </div>
-                <div className="flex flex-col gap-xs">
-                  <label htmlFor="reset-confirm" className="font-label text-label-md text-deep-slate">
-                    Confirm New Password
-                  </label>
-                  <input
-                    id="reset-confirm"
-                    type="password"
-                    required
-                    placeholder="Re-enter new password"
-                    className="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full inline-flex items-center justify-center gap-xs py-md rounded-full bg-deep-ocean-teal text-on-primary hover:bg-midnight-lagoon transition-colors duration-state-change"
-                >
-                  <span className="font-label text-label-lg">Save Password &amp; Continue</span>
-                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                    arrow_forward
-                  </span>
-                </button>
-              </form>
+              isResetExpired ? (
+                <StatePanel
+                  icon="link_off"
+                  eyebrow="Reset Link Expired"
+                  title="This password reset token is invalid or expired."
+                  description="For security, password reset links expire after 15 minutes or single use. Request a fresh reset email below."
+                  tone="amber"
+                  compact
+                  primaryAction={{
+                    label: resetRequested ? "Reset Email Resent" : "Send New Reset Link",
+                    onClick: () => setResetRequested(true),
+                    icon: resetRequested ? "check_circle" : "mail",
+                    disabled: resetRequested,
+                  }}
+                  secondaryAction={{ label: "Back to Sign In", href: "/login", icon: "login" }}
+                />
+              ) : isAgentPending ? (
+                <StatePanel
+                  icon="verified_user"
+                  eyebrow="B2B Application Submitted"
+                  title="Your travel agency account is pending approval."
+                  description="Our partner onboarding desk is verifying your TAT license and credit terms (typically within 24 hours). You can browse public rates while verification completes."
+                  tone="teal"
+                  compact
+                  primaryAction={{ label: "Browse Live Hotels", href: "/hotels/search", icon: "hotel" }}
+                  secondaryAction={{ label: "Back to Sign In", href: "/login", icon: "login" }}
+                />
+              ) : (
+                <form onSubmit={handleReset} className="flex flex-col gap-md">
+                  <div className="p-md rounded-sm bg-surface-tint text-on-surface-tint">
+                    <p className="font-body text-body-md">
+                      Set a new password for your VacayyMode account or activate your newly onboarded B2B Travel Agent credentials.
+                    </p>
+                  </div>
+                  <div className="flex flex-col gap-xs">
+                    <label htmlFor="reset-new" className="font-label text-label-md text-deep-slate">
+                      New Password
+                    </label>
+                    <input
+                      id="reset-new"
+                      type="password"
+                      required
+                      placeholder="Minimum 10 characters"
+                      className="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-xs">
+                    <label htmlFor="reset-confirm" className="font-label text-label-md text-deep-slate">
+                      Confirm New Password
+                    </label>
+                    <input
+                      id="reset-confirm"
+                      type="password"
+                      required
+                      placeholder="Re-enter new password"
+                      className="w-full rounded-sm border-ice-border bg-canvas text-deep-slate font-body text-body-md py-sm px-md"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="w-full inline-flex items-center justify-center gap-xs py-md rounded-full bg-deep-ocean-teal text-on-primary hover:bg-midnight-lagoon transition-colors duration-state-change"
+                  >
+                    <span className="font-label text-label-lg">Save Password &amp; Continue</span>
+                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                      arrow_forward
+                    </span>
+                  </button>
+                </form>
+              )
             )}
           </div>
         </section>
       </main>
     </div>
+  );
+}
+
+export function AuthPortalView(props: { initialTab?: "signin" | "register" | "reset" }) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-canvas p-xl font-body text-muted-slate">Loading portal access...</div>}>
+      <AuthPortalContent {...props} />
+    </Suspense>
   );
 }

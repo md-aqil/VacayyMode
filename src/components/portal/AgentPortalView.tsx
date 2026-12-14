@@ -1,21 +1,40 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import React, { Suspense, useState } from "react";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
+import { StatePanel } from "@/components/ui";
 import { HERO_IMAGES } from "@/lib/mock-data";
 
-export function AgentPortalView({
+const STATEMENT_LEDGER: Record<
+  string,
+  { date: string; ref: string; debit?: number; credit?: number; balance: number }[]
+> = {
+  "December 2026": [
+    { date: "13 Dec 2026", ref: "VM-2026-849201 • Avani+ Riverside", debit: 24100, balance: 207500 },
+    { date: "05 Dec 2026", ref: "Wallet Top-Up (SCB Wire)", credit: 100000, balance: 231600 },
+    { date: "02 Dec 2026", ref: "VM-2026-811402 • Amari Phuket", debit: 18400, balance: 131600 },
+  ],
+  "November 2026": [
+    { date: "22 Nov 2026", ref: "VM-2026-790120 • Mandarin Oriental", debit: 50000, balance: 150000 },
+  ],
+  "October 2026": [],
+};
+
+function AgentPortalContent({
   initialSection = "statements",
 }: {
   initialSection?: "statements" | "manual";
 }) {
   const router = useRouter();
-  const { formatPrice, addBooking, logout } = useStorefront();
+  const searchParams = useSearchParams();
+  const { formatPrice, addBooking, user, loginAs, logout } = useStorefront();
 
-  const [selectedMonth, setSelectedMonth] = useState("December 2026");
+  const statusOverride = searchParams.get("status");
+  const initialMonth = searchParams.get("month") || "December 2026";
+  const [selectedMonth, setSelectedMonth] = useState(initialMonth);
   const [bookingType, setBookingType] = useState<"hotel" | "package">("hotel");
   const [guestName, setGuestName] = useState("Ms. Elena Rostova");
   const [stayDates, setStayDates] = useState("20 Jan – 25 Jan 2026 (5 Nights)");
@@ -23,6 +42,127 @@ export function AgentPortalView({
   const [markup, setMarkup] = useState(3500);
 
   const totalClientFare = (Number(netCost) || 0) + (Number(markup) || 0);
+  const ledgerRows = STATEMENT_LEDGER[selectedMonth] || [];
+  const availableCreditThb = 207500;
+  const exceedsCredit = totalClientFare > availableCreditThb;
+
+  const effectiveGuard =
+    statusOverride || (user && user.role === "B2C_CUSTOMER" ? "forbidden" : null);
+
+  if (effectiveGuard === "unauthenticated") {
+    return (
+      <div className="min-h-screen flex flex-col bg-canvas">
+        <header className="sticky top-0 z-40 w-full bg-deep-ocean-teal text-on-primary shadow-md">
+          <div className="w-full portal-container mx-auto py-sm flex items-center justify-between gap-md">
+            <Link href="/" className="flex items-center shrink-0">
+              <BrandLogo surface="dark" size="md" />
+            </Link>
+            <Link href="/login" className="font-label text-label-md text-white hover:underline">
+              Agency Sign In
+            </Link>
+          </div>
+        </header>
+        <main className="flex-1 w-full portal-container mx-auto py-2xl flex items-center justify-center">
+          <StatePanel
+            icon="business_center"
+            eyebrow="B2B Portal • Authentication Required"
+            title="Sign in with your verified Travel Agency credentials."
+            description="Credit wallet statements, contracted net rates, and manual offline booking creation require an authenticated B2B Partner session."
+            tone="teal"
+            primaryAction={{ label: "Agency Sign In", href: "/login", icon: "login" }}
+            secondaryAction={{ label: "Become a B2B Partner", href: "/become-a-partner", icon: "handshake" }}
+          >
+            <div className="pt-sm">
+              <button
+                type="button"
+                onClick={() => {
+                  loginAs("B2B_AGENT");
+                  router.replace("/agent/statements");
+                }}
+                className="font-label text-label-md text-deep-ocean-teal hover:underline"
+              >
+                Preview Verified B2B Partner Demo →
+              </button>
+            </div>
+          </StatePanel>
+        </main>
+      </div>
+    );
+  }
+
+  if (effectiveGuard === "forbidden") {
+    return (
+      <div className="min-h-screen flex flex-col bg-canvas">
+        <header className="sticky top-0 z-40 w-full bg-deep-ocean-teal text-on-primary shadow-md">
+          <div className="w-full portal-container mx-auto py-sm flex items-center justify-between gap-md">
+            <Link href="/" className="flex items-center shrink-0">
+              <BrandLogo surface="dark" size="md" />
+            </Link>
+            <Link href="/my-bookings" className="font-label text-label-md text-white hover:underline">
+              My Bookings
+            </Link>
+          </div>
+        </header>
+        <main className="flex-1 w-full portal-container mx-auto py-2xl flex items-center justify-center">
+          <StatePanel
+            icon="gpp_maybe"
+            eyebrow="Error 403 • Partner Role Required"
+            title="This portal is restricted to verified B2B Travel Agents."
+            description="You are currently browsing with a B2C Traveler profile. Agency statements and manual contract booking tools require a verified travel agency license."
+            tone="crimson"
+            primaryAction={{ label: "Go to My Bookings", href: "/my-bookings", icon: "confirmation_number" }}
+            secondaryAction={{ label: "Apply as B2B Agency", href: "/become-a-partner", icon: "handshake" }}
+          />
+        </main>
+      </div>
+    );
+  }
+
+  if (effectiveGuard === "pending" || effectiveGuard === "suspended") {
+    const isPending = effectiveGuard === "pending";
+    return (
+      <div className="min-h-screen flex flex-col bg-canvas">
+        <header className="sticky top-0 z-40 w-full bg-deep-ocean-teal text-on-primary shadow-md">
+          <div className="w-full portal-container mx-auto py-sm flex items-center justify-between gap-md">
+            <Link href="/" className="flex items-center shrink-0">
+              <BrandLogo surface="dark" size="md" />
+            </Link>
+            <span
+              className={`px-md py-xs rounded-full font-label text-label-sm ${
+                isPending ? "bg-amber-tint text-on-amber-tint" : "bg-crimson-tint text-on-crimson-tint"
+              }`}
+            >
+              {isPending ? "TAT Verification Pending" : "Account & Credit Suspended"}
+            </span>
+          </div>
+        </header>
+        <main className="flex-1 w-full portal-container mx-auto py-2xl flex items-center justify-center">
+          <StatePanel
+            icon={isPending ? "pending_actions" : "credit_score"}
+            eyebrow={isPending ? "Partner Onboarding In Review" : "Agency Credit Frozen"}
+            title={
+              isPending
+                ? "Your B2B agency application is awaiting admin verification."
+                : "Your B2B Agent Credit Wallet has been temporarily suspended."
+            }
+            description={
+              isPending
+                ? "Our Bangkok onboarding team is reviewing your TAT license and company registration (typically under 24 hours). You may still search and book public rates using Stripe Card."
+                : "Credit Wallet checkout and manual offline contract issuance are paused pending statement settlement. Please contact VacayyMode Finance or continue booking via Stripe Card."
+            }
+            tone={isPending ? "amber" : "crimson"}
+            meta={[
+              { label: "Agency", value: "Siam Horizon Travels Co., Ltd." },
+              { label: "TAT License", value: "TAT #11/09482" },
+              { label: "Partner Desk", value: "+66 0803002866" },
+            ]}
+            primaryAction={{ label: "Search Hotels (Stripe Card)", href: "/hotels/search", icon: "hotel" }}
+            secondaryAction={{ label: "Contact Partner Support", href: "/contact-us", icon: "support_agent" }}
+          />
+        </main>
+      </div>
+    );
+  }
 
   const handleExportCsv = () => {
     const csv = [
@@ -218,6 +358,23 @@ export function AgentPortalView({
               </div>
             </div>
 
+            {ledgerRows.length === 0 ? (
+              <div className="p-lg">
+                <StatePanel
+                  icon="receipt_long"
+                  eyebrow={`${selectedMonth} Ledger Empty`}
+                  title={`No wallet transactions recorded for ${selectedMonth}.`}
+                  description="Credit limit top-ups and settled Agent Wallet bookings appear in this ledger once posted."
+                  tone="teal"
+                  compact
+                  primaryAction={{
+                    label: "View December 2026",
+                    onClick: () => setSelectedMonth("December 2026"),
+                    icon: "calendar_month",
+                  }}
+                />
+              </div>
+            ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -232,48 +389,25 @@ export function AgentPortalView({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-ice-border">
-                  <tr>
-                    <td className="px-lg py-md font-body text-body-md text-deep-slate">13 Dec 2026</td>
-                    <td className="px-lg py-md font-body text-body-md text-deep-slate">
-                      VM-2026-849201 • Avani+ Riverside
-                    </td>
-                    <td className="px-lg py-md font-body text-body-md text-crimson tabular-nums">
-                      {formatPrice(24100)}
-                    </td>
-                    <td className="px-lg py-md font-body text-body-md text-muted-slate tabular-nums">—</td>
-                    <td className="px-lg py-md font-headline text-label-lg text-deep-slate text-right tabular-nums">
-                      {formatPrice(207500)}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="px-lg py-md font-body text-body-md text-deep-slate">05 Dec 2026</td>
-                    <td className="px-lg py-md font-body text-body-md text-deep-slate">
-                      Wallet Top-Up (SCB Wire)
-                    </td>
-                    <td className="px-lg py-md font-body text-body-md text-muted-slate tabular-nums">—</td>
-                    <td className="px-lg py-md font-body text-body-md text-on-emerald-tint tabular-nums">
-                      {formatPrice(100000)}
-                    </td>
-                    <td className="px-lg py-md font-headline text-label-lg text-deep-slate text-right tabular-nums">
-                      {formatPrice(231600)}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="px-lg py-md font-body text-body-md text-deep-slate">02 Dec 2026</td>
-                    <td className="px-lg py-md font-body text-body-md text-deep-slate">
-                      VM-2026-811402 • Amari Phuket
-                    </td>
-                    <td className="px-lg py-md font-body text-body-md text-crimson tabular-nums">
-                      {formatPrice(18400)}
-                    </td>
-                    <td className="px-lg py-md font-body text-body-md text-muted-slate tabular-nums">—</td>
-                    <td className="px-lg py-md font-headline text-label-lg text-deep-slate text-right tabular-nums">
-                      {formatPrice(131600)}
-                    </td>
-                  </tr>
+                  {ledgerRows.map((row) => (
+                    <tr key={`${row.date}-${row.ref}`}>
+                      <td className="px-lg py-md font-body text-body-md text-deep-slate">{row.date}</td>
+                      <td className="px-lg py-md font-body text-body-md text-deep-slate">{row.ref}</td>
+                      <td className="px-lg py-md font-body text-body-md text-crimson tabular-nums">
+                        {row.debit ? formatPrice(row.debit) : "—"}
+                      </td>
+                      <td className="px-lg py-md font-body text-body-md text-on-emerald-tint tabular-nums">
+                        {row.credit ? formatPrice(row.credit) : "—"}
+                      </td>
+                      <td className="px-lg py-md font-headline text-label-lg text-deep-slate text-right tabular-nums">
+                        {formatPrice(row.balance)}
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
+            )}
           </div>
         </section>
 
@@ -380,10 +514,24 @@ export function AgentPortalView({
               </div>
             </div>
 
+            {exceedsCredit && (
+              <div className="md:col-span-2 p-md rounded-sm bg-crimson-tint border border-crimson/30 text-on-crimson-tint flex items-center gap-sm font-body text-body-sm">
+                <span className="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">
+                  warning
+                </span>
+                <span>
+                  Total client fare ({formatPrice(totalClientFare)}) exceeds your available agency credit of{" "}
+                  <strong className="tabular-nums">{formatPrice(availableCreditThb)}</strong>. Top up wallet credit or
+                  reduce net cost before issuing a voucher.
+                </span>
+              </div>
+            )}
+
             <div className="md:col-span-2 flex justify-end">
               <button
                 type="submit"
-                className="inline-flex items-center gap-xs px-xl py-md rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change"
+                disabled={exceedsCredit}
+                className="inline-flex items-center gap-xs px-xl py-md rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <span className="font-label text-label-lg">Submit &amp; Generate Voucher + Invoice</span>
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -395,5 +543,13 @@ export function AgentPortalView({
         </section>
       </main>
     </div>
+  );
+}
+
+export function AgentPortalView(props: { initialSection?: "statements" | "manual" }) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-canvas p-xl font-body text-muted-slate">Loading partner portal...</div>}>
+      <AgentPortalContent {...props} />
+    </Suspense>
   );
 }

@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
+import { StatePanel } from "@/components/ui";
 import { PACKAGES } from "@/lib/mock-data";
 
 export default function PackageDetailPage() {
@@ -14,8 +15,8 @@ export default function PackageDetailPage() {
   const router = useRouter();
   const { formatPrice, setCheckoutDraft } = useStorefront();
 
-  const pkg = PACKAGES.find((p) => p.slug === params.slug) || PACKAGES[0];
-  const relatedPackages = PACKAGES.filter((p) => p.slug !== pkg.slug).slice(0, 3);
+  const pkg = PACKAGES.find((p) => p.slug === params.slug);
+  const relatedPackages = pkg ? PACKAGES.filter((p) => p.slug !== pkg.slug).slice(0, 3) : PACKAGES.slice(0, 3);
 
   const [expandedDays, setExpandedDays] = useState<number[]>([1, 2]);
   const [travelDate, setTravelDate] = useState("2026-01-18");
@@ -24,6 +25,26 @@ export default function PackageDetailPage() {
   const [children, setChildren] = useState(0);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [inquirySent, setInquirySent] = useState(false);
+
+  if (!pkg) {
+    return (
+      <div className="min-h-screen flex flex-col bg-canvas">
+        <Header />
+        <main className="flex-1 w-full editorial-container mx-auto py-2xl flex items-center justify-center">
+          <StatePanel
+            icon="luggage"
+            eyebrow="Itinerary Not Found"
+            title={`We couldn’t find package "${params.slug}"`}
+            description="This curated itinerary may be seasonal or no longer published. Explore active Thailand holiday packages or request a custom private tour."
+            tone="teal"
+            primaryAction={{ label: "Browse All Packages", href: "/packages", icon: "luggage" }}
+            secondaryAction={{ label: "Request Custom Quote", href: "/contact-us", icon: "support_agent" }}
+          />
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   const toggleDay = (day: number) => {
     setExpandedDays((prev) => (prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day]));

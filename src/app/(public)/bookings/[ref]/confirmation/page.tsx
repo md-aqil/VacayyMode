@@ -5,13 +5,46 @@ import { useParams } from "next/navigation";
 import React, { useState } from "react";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
+import { StatePanel } from "@/components/ui";
 
 export default function BookingConfirmationPage() {
   const params = useParams<{ ref: string }>();
   const { bookings } = useStorefront();
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
-  const booking = bookings.find((b) => b.ref === params.ref) || bookings[0];
+  const booking = bookings.find((b) => b.ref === params.ref);
+
+  if (!booking) {
+    return (
+      <div className="min-h-screen flex flex-col bg-canvas">
+        <header className="sticky top-0 z-40 w-full bg-surface border-b border-ice-border shadow-sm">
+          <div className="w-full checkout-container mx-auto py-sm flex items-center justify-between gap-md">
+            <Link href="/" className="flex items-center shrink-0">
+              <BrandLogo surface="light" />
+            </Link>
+            <Link href="/find-booking" className="font-label text-label-md text-deep-ocean-teal hover:underline">
+              Find My Booking
+            </Link>
+          </div>
+        </header>
+        <main className="flex-1 w-full checkout-container mx-auto py-2xl flex items-center justify-center">
+          <StatePanel
+            icon="receipt_long"
+            eyebrow="Booking Reference Not Found"
+            title={`We couldn’t verify booking "${params.ref}"`}
+            description="For traveler privacy, vouchers and tax invoices are only shown for authenticated owners or verified Booking Reference + Lead Email lookups."
+            tone="crimson"
+            meta={[
+              { label: "Requested Ref", value: params.ref || "Unknown" },
+              { label: "Support Line", value: "+66 0803002866" },
+            ]}
+            primaryAction={{ label: "Verify via Find My Booking", href: "/find-booking", icon: "search" }}
+            secondaryAction={{ label: "Go to My Bookings", href: "/my-bookings", icon: "confirmation_number" }}
+          />
+        </main>
+      </div>
+    );
+  }
 
   const handleDownloadPdf = () => {
     setToastMsg("Preparing Combined Voucher & Tax Invoice PDF — use the print dialog to save as PDF.");

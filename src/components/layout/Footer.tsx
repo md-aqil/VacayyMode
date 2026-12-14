@@ -281,6 +281,9 @@ export function Footer({ showNewsletter = false }: FooterProps) {
             <Link href="/faq" className={FOOTER_LINK_CLASS}>
               FAQ
             </Link>
+            <Link href="/extras" className={FOOTER_LINK_CLASS}>
+              Extra Screens
+            </Link>
           </div>
 
           <div className="lg:col-span-2 flex flex-col gap-sm">

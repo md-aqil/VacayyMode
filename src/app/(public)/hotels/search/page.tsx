@@ -8,6 +8,7 @@ import { animate, createScope, spring } from "animejs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
+import { SearchSkeleton } from "@/components/ui";
 import { HERO_IMAGES, HOTELS } from "@/lib/mock-data";
 import type { MealPlanCode } from "@/types/storefront";
 
@@ -34,7 +35,9 @@ function HotelSearchContent() {
 
   const [mapOpen, setMapOpen] = useState(false);
   const [landmarksModalOpen, setLandmarksModalOpen] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(19 * 60 + 45);
+  const [secondsLeft, setSecondsLeft] = useState(
+    searchParams.get("state") === "expired" ? 0 : 19 * 60 + 45
+  );
   const pageRootRef = useRef<HTMLDivElement | null>(null);
   const filterScopeRef = useRef<ReturnType<typeof createScope> | null>(null);
 
@@ -846,7 +849,7 @@ function HotelSearchContent() {
 
 export default function HotelSearchPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-canvas p-xl font-body text-muted-slate">Loading search results...</div>}>
+    <Suspense fallback={<SearchSkeleton />}>
       <HotelSearchContent />
     </Suspense>
   );

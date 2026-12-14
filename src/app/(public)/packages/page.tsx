@@ -6,6 +6,7 @@ import React, { Suspense, useMemo, useState } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
+import { PackagesSkeleton, StatePanel } from "@/components/ui";
 import { HERO_IMAGES, PACKAGES } from "@/lib/mock-data";
 
 type DurationFilter = "all" | "2-3" | "4-5" | "5-8" | "2-9";
@@ -32,7 +33,10 @@ function PackagesCatalogContent() {
   const [durationFilter, setDurationFilter] = useState<DurationFilter>(
     ["2-3", "4-5", "5-8", "2-9"].includes(paramDur) ? paramDur : "all"
   );
-  const [maxBudgetThb, setMaxBudgetThb] = useState<number>(45000);
+  const paramBudget = Number(searchParams.get("budget"));
+  const [maxBudgetThb, setMaxBudgetThb] = useState<number>(
+    Number.isFinite(paramBudget) && paramBudget >= 8000 && paramBudget <= 45000 ? paramBudget : 45000
+  );
 
   const matchDuration = (days: number, filter: DurationFilter) => {
     if (filter === "all") return true;
@@ -212,6 +216,18 @@ function PackagesCatalogContent() {
           </button>
         </div>
 
+        {filteredPackages.length === 0 ? (
+          <StatePanel
+            icon="travel_explore"
+            eyebrow="No Matching Packages"
+            title="No holiday itineraries match those filters."
+            description="Try expanding your budget cap, switching destination, or resetting all filters. Looking for a bespoke Thailand trip? Our concierge builds custom group and honeymoon itineraries."
+            tone="teal"
+            compact
+            primaryAction={{ label: "Reset All Filters", onClick: resetFilters, icon: "refresh" }}
+            secondaryAction={{ label: "Request Custom Itinerary", href: "/contact-us", icon: "support_agent" }}
+          />
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
           {filteredPackages.map((pkg) => (
             <article
@@ -282,6 +298,7 @@ function PackagesCatalogContent() {
             </article>
           ))}
         </div>
+        )}
       </main>
 
       <Footer />
@@ -291,7 +308,7 @@ function PackagesCatalogContent() {
 
 export default function PackagesPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-canvas p-xl font-body text-muted-slate">Loading packages...</div>}>
+    <Suspense fallback={<PackagesSkeleton />}>
       <PackagesCatalogContent />
     </Suspense>
   );

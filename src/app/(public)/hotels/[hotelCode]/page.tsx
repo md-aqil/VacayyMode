@@ -1,18 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
+import React, { Suspense, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
+import { HotelDetailSkeleton, StateModal, StatePanel } from "@/components/ui";
 import { SPRING_DRAWER, modalCardVariants } from "@/lib/motion";
 import { HERO_IMAGES, HOTELS } from "@/lib/mock-data";
 import type { HotelRoomOption, MealPlanCode } from "@/types/storefront";
 
-export default function HotelDetailPage() {
+function HotelDetailContent() {
   const params = useParams<{ hotelCode: string }>();
+  const searchParams = useSearchParams();
   const router = useRouter();
   const {
     formatPrice,
@@ -24,7 +26,8 @@ export default function HotelDetailPage() {
     setCheckoutDraft,
   } = useStorefront();
 
-  const hotel = HOTELS.find((h) => h.code === params.hotelCode) || HOTELS[1];
+  const hotel = HOTELS.find((h) => h.code === params.hotelCode);
+  const demoState = searchParams.get("state");
 
   const [activePlan, setActivePlan] = useState<"ALL" | MealPlanCode>("ALL");
   const [freeCancelOnly, setFreeCancelOnly] = useState(false);
@@ -32,7 +35,7 @@ export default function HotelDetailPage() {
   const [mapModalOpen, setMapModalOpen] = useState(false);
   const [quoteEmail, setQuoteEmail] = useState("");
   const [quoteFeedback, setQuoteFeedback] = useState<string | null>(null);
-  const [secondsLeft, setSecondsLeft] = useState(19 * 60 + 30);
+  const [secondsLeft, setSecondsLeft] = useState(demoState === "expired" ? 0 : 19 * 60 + 30);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -41,17 +44,41 @@ export default function HotelDetailPage() {
     return () => clearInterval(interval);
   }, []);
 
+  if (!hotel) {
+    return (
+      <div className="min-h-screen flex flex-col bg-canvas">
+        <Header />
+        <main className="flex-1 w-full editorial-container mx-auto py-2xl flex items-center justify-center">
+          <StatePanel
+            icon="domain_disabled"
+            eyebrow="Property Unavailable"
+            title={`We couldn’t find property "${params.hotelCode}"`}
+            description="This hotel code may have been retired or the supplier feed is no longer active. Browse available Thailand luxury hotels for live rates."
+            tone="teal"
+            primaryAction={{ label: "Browse Live Hotels", href: "/hotels/search", icon: "hotel" }}
+            secondaryAction={{ label: "Back to Homepage", href: "/", icon: "home" }}
+          />
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  const isSoldOut = demoState === "soldout" || hotel.rooms.length === 0;
+
   const formatTimer = (sec: number) => {
     const m = String(Math.floor(sec / 60)).padStart(2, "0");
     const s = String(sec % 60).padStart(2, "0");
     return `${m}:${s}`;
   };
 
-  const filteredRooms = hotel.rooms.filter((room) => {
-    const planMatch = activePlan === "ALL" || room.mealPlan === activePlan;
-    const cancelMatch = !freeCancelOnly || room.refundable;
-    return planMatch && cancelMatch;
-  });
+  const filteredRooms = isSoldOut
+    ? []
+    : hotel.rooms.filter((room) => {
+        const planMatch = activePlan === "ALL" || room.mealPlan === activePlan;
+        const cancelMatch = !freeCancelOnly || room.refundable;
+        return planMatch && cancelMatch;
+      });
 
   const quoteTotalThb = quoteItems.reduce((sum, item) => sum + item.priceThb, 0);
 
@@ -263,12 +290,42 @@ export default function HotelDetailPage() {
           </div>
 
           <div className="flex flex-col gap-md">
-            {filteredRooms.length === 0 ? (
-              <div className="bg-surface rounded-lg border border-ice-border p-xl text-center">
-                <p className="font-body text-body-md text-muted-slate">
-                  No rooms match the selected meal plan &amp; cancellation filters.
-                </p>
-              </div>
+            {isSoldOut ? (
+              <StatePanel
+                icon="event_busy"
+                eyebrow="Sold Out For Selected Dates"
+                title={`All rooms at ${hotel.name} are sold out (14 Jan – 19 Jan).`}
+                description="High-season occupancy has exhausted live allotments for these exact dates. Shift your check-in by 1–2 days or browse comparable luxury properties nearby."
+                tone="amber"
+                compact
+                primaryAction={{
+                  label: "Explore Similar Hotels",
+                  href: `/hotels/search?dest=${encodeURIComponent(hotel.destination)}`,
+                  icon: "hotel",
+                }}
+                secondaryAction={{
+                  label: "Check Live Availability",
+                  href: `/hotels/${hotel.code}`,
+                  icon: "refresh",
+                }}
+              />
+            ) : filteredRooms.length === 0 ? (
+              <StatePanel
+                icon="filter_alt_off"
+                eyebrow="No Matching Rooms"
+                title="No room categories match your active filters."
+                description="Reset Meal Plan or Free Cancellation filters to view all currently bookable rooms at this property."
+                tone="teal"
+                compact
+                primaryAction={{
+                  label: "Show All Rooms",
+                  onClick: () => {
+                    setActivePlan("ALL");
+                    setFreeCancelOnly(false);
+                  },
+                  icon: "restart_alt",
+                }}
+              />
             ) : (
               filteredRooms.map((room) => (
                 <article
@@ -582,6 +639,47 @@ export default function HotelDetailPage() {
           </div>
         </div>
       )}
+      {/* SESSION EXPIRED LOCKOUT MODAL */}
+      <StateModal open={secondsLeft <= 0}>
+        <div className="text-center flex flex-col items-center gap-md">
+          <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-amber-tint text-on-amber-tint">
+            <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
+              schedule
+            </span>
+          </span>
+          <h2 className="font-headline text-headline-sm text-deep-slate">Room Rate Hold Expired</h2>
+          <p className="font-body text-body-md text-muted-slate">
+            Live Hotelbeds rates at {hotel.name} are held for 20 minutes. Re-run CheckRate now before proceeding to
+            checkout.
+          </p>
+          <div className="w-full flex flex-col sm:flex-row gap-sm pt-xs">
+            <button
+              type="button"
+              onClick={() => {
+                setSecondsLeft(19 * 60 + 30);
+                if (demoState === "expired") router.replace(`/hotels/${hotel.code}`);
+              }}
+              className="flex-1 px-lg py-sm rounded-full bg-sunset-coral hover:bg-sunset-coral-hover text-white font-label text-label-md transition-colors"
+            >
+              Refresh Live Room Rates
+            </button>
+            <Link
+              href="/hotels/search"
+              className="flex-1 px-lg py-sm rounded-full border border-deep-ocean-teal text-deep-ocean-teal hover:bg-surface-tint font-label text-label-md text-center transition-colors"
+            >
+              Back to Search
+            </Link>
+          </div>
+        </div>
+      </StateModal>
     </div>
+  );
+}
+
+export default function HotelDetailPage() {
+  return (
+    <Suspense fallback={<HotelDetailSkeleton />}>
+      <HotelDetailContent />
+    </Suspense>
   );
 }

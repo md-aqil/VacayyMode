@@ -1,16 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import React, { Suspense, useEffect, useState } from "react";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { useStorefront } from "@/components/providers/StorefrontProvider";
+import { CheckoutSkeleton, StateModal, StatePanel } from "@/components/ui";
 
-export default function CheckoutPage() {
+function CheckoutContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { checkoutDraft, formatPrice, addBooking, user } = useStorefront();
 
-  const [secondsLeft, setSecondsLeft] = useState(18 * 60 + 40);
+  const previewState = searchParams.get("state");
+
+  const [secondsLeft, setSecondsLeft] = useState(previewState === "expired" ? 0 : 18 * 60 + 40);
+  const [rateUpdateDismissed, setRateUpdateDismissed] = useState(false);
+  const [paymentFailureDismissed, setPaymentFailureDismissed] = useState(false);
   const [leadEmail, setLeadEmail] = useState(user?.email || "thanawat.s@siamhorizon.co.th");
   const [countryCode, setCountryCode] = useState("+66");
   const [leadPhone, setLeadPhone] = useState("81 234 5678");
@@ -25,7 +31,9 @@ export default function CheckoutPage() {
 
   const [requests, setRequests] = useState<string[]>(["High Floor", "Honeymoon Setup"]);
   const [notes, setNotes] = useState("");
-  const [paymentMode, setPaymentMode] = useState<"card" | "wallet">("card");
+  const [paymentMode, setPaymentMode] = useState<"card" | "wallet">(
+    previewState === "insufficient-credit" ? "wallet" : "card"
+  );
   const [useLoyalty, setUseLoyalty] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(true);
 
@@ -47,9 +55,108 @@ export default function CheckoutPage() {
   };
 
   const loyaltyDiscountThb = useLoyalty ? 150 : 0;
-  const totalPayableThb = Math.max(0, checkoutDraft.baseFareThb + checkoutDraft.taxesThb - loyaltyDiscountThb);
-  const availableCreditThb = 207500;
+  const rateDeltaThb = previewState === "rate-changed" && !rateUpdateDismissed ? 850 : 0;
+  const totalPayableThb = Math.max(
+    0,
+    checkoutDraft.baseFareThb + checkoutDraft.taxesThb + rateDeltaThb - loyaltyDiscountThb
+  );
+  const availableCreditThb = previewState === "insufficient-credit" ? 12000 : 207500;
+  const isCreditInsufficient = paymentMode === "wallet" && totalPayableThb > availableCreditThb;
   const postBookingCreditThb = availableCreditThb - totalPayableThb;
+
+  if (previewState === "empty" || !checkoutDraft.title) {
+    return (
+      <div className="min-h-screen flex flex-col bg-canvas">
+        <header className="sticky top-0 z-40 w-full bg-surface border-b border-ice-border shadow-sm">
+          <div className="w-full checkout-container mx-auto py-sm flex items-center justify-between gap-md">
+            <Link href="/" className="flex items-center shrink-0">
+              <BrandLogo surface="light" />
+            </Link>
+            <Link href="/hotels/search" className="font-label text-label-md text-deep-ocean-teal hover:underline">
+              Browse Hotels
+            </Link>
+          </div>
+        </header>
+        <main className="flex-1 w-full checkout-container mx-auto py-2xl flex items-center justify-center">
+          <StatePanel
+            icon="shopping_bag"
+            eyebrow="No Active Selection"
+            title="Your checkout basket is empty."
+            description="Your selected room hold may have cleared or you opened checkout directly. Choose a hotel room or curated holiday package to start a guaranteed 20-minute rate hold."
+            tone="teal"
+            primaryAction={{ label: "Search Thailand Hotels", href: "/hotels/search", icon: "hotel" }}
+            secondaryAction={{ label: "Browse Packages", href: "/packages", icon: "luggage" }}
+          />
+        </main>
+      </div>
+    );
+  }
+
+  if (previewState === "confirming") {
+    return (
+      <div className="min-h-screen flex flex-col bg-canvas">
+        <header className="sticky top-0 z-40 w-full bg-surface border-b border-ice-border shadow-sm">
+          <div className="w-full checkout-container mx-auto py-sm flex items-center justify-between gap-md">
+            <Link href="/" className="flex items-center shrink-0">
+              <BrandLogo surface="light" />
+            </Link>
+            <span className="px-md py-xs rounded-full bg-amber-tint text-on-amber-tint font-label text-label-sm">
+              Awaiting Supplier Confirmation
+            </span>
+          </div>
+        </header>
+        <main className="flex-1 w-full checkout-container mx-auto py-2xl flex items-center justify-center">
+          <StatePanel
+            icon="hourglass_top"
+            eyebrow="Step 3 • Finalizing With Hotel"
+            title="Payment authorized — confirming room allocation."
+            description="We are completing instant confirmation with the hotel supplier and generating your unified Voucher & Tax Invoice PDF. Please do not click Back or submit payment twice."
+            tone="amber"
+            meta={[
+              { label: "Property", value: checkoutDraft.title },
+              { label: "Total Authorized", value: formatPrice(totalPayableThb) },
+              { label: "Booking Status", value: "UNCONFIRMED (Live Sync)" },
+            ]}
+            primaryAction={{ label: "Check Booking Status", href: "/find-booking", icon: "refresh" }}
+            secondaryAction={{ label: "My Bookings", href: "/my-bookings", icon: "confirmation_number" }}
+          />
+        </main>
+      </div>
+    );
+  }
+
+  if (previewState === "rollback") {
+    return (
+      <div className="min-h-screen flex flex-col bg-canvas">
+        <header className="sticky top-0 z-40 w-full bg-surface border-b border-ice-border shadow-sm">
+          <div className="w-full checkout-container mx-auto py-sm flex items-center justify-between gap-md">
+            <Link href="/" className="flex items-center shrink-0">
+              <BrandLogo surface="light" />
+            </Link>
+            <span className="px-md py-xs rounded-full bg-crimson-tint text-on-crimson-tint font-label text-label-sm">
+              Automatic Refund Initiated
+            </span>
+          </div>
+        </header>
+        <main className="flex-1 w-full checkout-container mx-auto py-2xl flex items-center justify-center">
+          <StatePanel
+            icon="currency_exchange"
+            eyebrow="Room Sold Out During Confirmation • Auto-Refund"
+            title="Your payment succeeded, but the last room sold out — a full refund has been issued."
+            description="No action is needed for your refund: our rollback guard immediately triggered a full Stripe reversal / Agent Wallet credit restore and alerted our Bangkok operations team so we can prioritize an alternative room."
+            tone="crimson"
+            meta={[
+              { label: "Payment Ref", value: "pi_3Qx8THBVacayy91" },
+              { label: "Refund Status", value: `Auto-Refund (${formatPrice(totalPayableThb)})` },
+              { label: "Ops Alert Ticket", value: "OPS-2026-9042" },
+            ]}
+            primaryAction={{ label: "Search Alternative Hotels", href: "/hotels/search", icon: "hotel" }}
+            secondaryAction={{ label: "Contact 24/7 Ops Desk", href: "/contact-us", icon: "support_agent" }}
+          />
+        </main>
+      </div>
+    );
+  }
 
   const handleConfirmBooking = (e: React.FormEvent) => {
     e.preventDefault();
@@ -389,6 +496,84 @@ export default function CheckoutPage() {
             />
           </section>
 
+          {/* CheckRate Price Update Banner */}
+          {previewState === "rate-changed" && !rateUpdateDismissed && (
+            <section className="bg-amber-tint/70 border border-warm-amber rounded-md p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+              <div className="flex items-start gap-md">
+                <span className="material-symbols-outlined text-on-amber-tint text-[28px] shrink-0" aria-hidden="true">
+                  price_change
+                </span>
+                <div className="flex flex-col gap-xs">
+                  <span className="font-label text-label-sm uppercase tracking-wider text-on-amber-tint">
+                    Live CheckRate Update
+                  </span>
+                  <h2 className="font-title text-title-md text-deep-slate">
+                    Supplier room rate updated by +{formatPrice(850)} before payment
+                  </h2>
+                  <p className="font-body text-body-sm text-deep-slate/85">
+                    Previous total:{" "}
+                    <span className="line-through tabular-nums">
+                      {formatPrice(checkoutDraft.baseFareThb + checkoutDraft.taxesThb)}
+                    </span>{" "}
+                    → Updated CheckRate:{" "}
+                    <strong className="tabular-nums">
+                      {formatPrice(checkoutDraft.baseFareThb + checkoutDraft.taxesThb + 850)}
+                    </strong>{" "}
+                    ({checkoutDraft.cancellationNote})
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-xs shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setRateUpdateDismissed(true)}
+                  className="px-md py-xs rounded-full bg-deep-ocean-teal text-white font-label text-label-md"
+                >
+                  Accept Updated Rate
+                </button>
+                <Link
+                  href="/hotels/search"
+                  className="px-md py-xs rounded-full bg-surface border border-ice-border text-deep-slate font-label text-label-md"
+                >
+                  Choose Another Room
+                </Link>
+              </div>
+            </section>
+          )}
+
+          {/* Stripe Card Declined / Payment Error Banner */}
+          {previewState === "payment-failed" && !paymentFailureDismissed && (
+            <section
+              role="alert"
+              className="bg-crimson-tint border border-crimson/35 rounded-md p-lg flex flex-col sm:flex-row sm:items-center justify-between gap-md"
+            >
+              <div className="flex items-start gap-md">
+                <span className="material-symbols-outlined text-on-crimson-tint text-[28px] shrink-0" aria-hidden="true">
+                  credit_card_off
+                </span>
+                <div className="flex flex-col gap-xs">
+                  <span className="font-label text-label-sm uppercase tracking-wider text-on-crimson-tint">
+                    Payment Authorization Declined
+                  </span>
+                  <h2 className="font-title text-title-md text-on-crimson-tint">
+                    Your card could not be charged (3DS cancelled or insufficient funds).
+                  </h2>
+                  <p className="font-body text-body-sm text-on-crimson-tint/90">
+                    Your entered traveler details and room hold remain intact. Enter another card below or pay using your
+                    B2B Agent Credit Wallet.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPaymentFailureDismissed(true)}
+                className="px-md py-xs rounded-full bg-surface border border-crimson/30 text-on-crimson-tint font-label text-label-md shrink-0"
+              >
+                Dismiss Notice
+              </button>
+            </section>
+          )}
+
           {/* Payment Method Selector Card */}
           <section className="bg-surface rounded-md border border-ice-border p-lg flex flex-col gap-md">
             <h2 className="font-title text-title-lg text-deep-slate">Payment Method</h2>
@@ -509,21 +694,50 @@ export default function CheckoutPage() {
                 <div className="flex items-center justify-between">
                   <span className="font-body text-body-md text-muted-slate">Current Used Balance</span>
                   <span className="font-headline text-label-lg text-deep-slate tabular-nums">
-                    {formatPrice(42500)}
+                    {formatPrice(250000 - availableCreditThb)}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="font-body text-body-md text-muted-slate">Available Credit</span>
-                  <span className="font-headline text-label-lg text-emerald-green tabular-nums">
+                  <span
+                    className={`font-headline text-label-lg tabular-nums ${
+                      isCreditInsufficient ? "text-crimson" : "text-emerald-green"
+                    }`}
+                  >
                     {formatPrice(availableCreditThb)}
                   </span>
                 </div>
                 <div className="pt-sm mt-xs border-t border-ice-border flex items-center justify-between">
                   <span className="font-label text-label-md text-deep-ocean-teal">Post-Booking Available Credit</span>
-                  <span className="font-headline text-title-md text-deep-ocean-teal tabular-nums">
+                  <span
+                    className={`font-headline text-title-md tabular-nums ${
+                      isCreditInsufficient ? "text-crimson" : "text-deep-ocean-teal"
+                    }`}
+                  >
                     {formatPrice(postBookingCreditThb)}
                   </span>
                 </div>
+                {isCreditInsufficient && (
+                  <div className="mt-xs p-md rounded-sm bg-crimson-tint border border-crimson/30 flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+                    <div className="flex items-start gap-xs text-on-crimson-tint">
+                      <span className="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">
+                        warning
+                      </span>
+                      <span className="font-body text-body-sm">
+                        Wallet credit is short by{" "}
+                        <strong className="tabular-nums">{formatPrice(totalPayableThb - availableCreditThb)}</strong>.
+                        Complete this booking immediately with Stripe Card or request a credit top-up.
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMode("card")}
+                      className="px-md py-xs rounded-full bg-deep-ocean-teal text-white font-label text-label-sm shrink-0"
+                    >
+                      Switch to Stripe Card
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </section>
@@ -548,10 +762,12 @@ export default function CheckoutPage() {
 
             <button
               type="submit"
-              disabled={!termsAccepted}
-              className="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change shadow-ocean disabled:opacity-50"
+              disabled={!termsAccepted || isCreditInsufficient || secondsLeft <= 0}
+              className="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-full bg-sunset-coral text-deep-slate hover:bg-sunset-coral-hover transition-colors duration-state-change shadow-ocean disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <span className="font-label text-label-lg">Pay &amp; Confirm Booking</span>
+              <span className="font-label text-label-lg">
+                {isCreditInsufficient ? "Insufficient Agent Credit — Switch to Card" : "Pay & Confirm Booking"}
+              </span>
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 arrow_forward
               </span>
@@ -625,6 +841,47 @@ export default function CheckoutPage() {
           </div>
         </aside>
       </form>
+      {/* CHECKOUT SESSION EXPIRED LOCKOUT */}
+      <StateModal open={secondsLeft <= 0}>
+        <div className="text-center flex flex-col items-center gap-md">
+          <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-amber-tint text-on-amber-tint">
+            <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
+              timer_off
+            </span>
+          </span>
+          <h2 className="font-headline text-headline-sm text-deep-slate">Checkout Session Expired</h2>
+          <p className="font-body text-body-md text-muted-slate">
+            Your 20-minute room allocation hold has timed out. Re-run CheckRate to verify live availability and pricing
+            before submitting payment.
+          </p>
+          <div className="w-full flex flex-col sm:flex-row gap-sm pt-xs">
+            <button
+              type="button"
+              onClick={() => {
+                setSecondsLeft(18 * 60 + 40);
+                if (previewState === "expired") router.replace("/checkout");
+              }}
+              className="flex-1 px-lg py-sm rounded-full bg-sunset-coral hover:bg-sunset-coral-hover text-white font-label text-label-md"
+            >
+              Refresh Live Rate Hold
+            </button>
+            <Link
+              href="/hotels/search"
+              className="flex-1 px-lg py-sm rounded-full border border-deep-ocean-teal text-deep-ocean-teal hover:bg-surface-tint font-label text-label-md text-center"
+            >
+              Back to Search
+            </Link>
+          </div>
+        </div>
+      </StateModal>
     </div>
+  );
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense fallback={<CheckoutSkeleton />}>
+      <CheckoutContent />
+    </Suspense>
   );
 }
